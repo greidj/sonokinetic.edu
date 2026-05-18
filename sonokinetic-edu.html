@@ -3,263 +3,1096 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonokinetic for Educators — An Atelier Edition</title>
-  <meta name="description" content="A research conversation with university composition faculty on phrase-based composition as a method for the modern classroom.">
+  <title>Sonokinetic for Educators — Spring 2026 · Nº 01</title>
+  <meta name="description" content="A periodical for educators on phrase-based composition. Recorded with real orchestras in real halls. Hilversum, since 2008.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <style>
+    /* ════════════════════════════════════════════════
+       SONOKINETIC · Spring 2026 · Nº 01
+       Magazine layout — vintage Machinery-style cover
+       plus inner pages styled to match.
+       ════════════════════════════════════════════════ */
+
     :root {
-      --paper: #f4eee2;
-      --paper-deep: #ebe2cf;
-      --paper-shade: #e3d8c0;
-      --ink: #1b1714;
-      --ink-soft: #4a4137;
-      --ink-mute: #75695b;
-      --rule: #b8a888;
-      --rule-soft: #d6c8aa;
-      --accent: #6b2418;
-      --accent-soft: #8c3a2a;
-      --accent-tint: #f0d6c8;
-      --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
-      --display: 'Cormorant Garamond', 'Hoefler Text', 'Times New Roman', serif;
-      --mono: 'IBM Plex Mono', 'Courier New', monospace;
+      /* Paper & ink */
+      --paper:       #d9c293;            /* warm tan/wheat — matches the mid-century spec */
+      --paper-edge:  #ffffff;            /* bright white surround between/around pages */
+      --paper-deep:  #cbb585;
+      --ink:         #1c1a18;
+      --ink-soft:    #4a4137;
+      --ink-mute:    #75695b;
+      --rule:        #b8a888;
+      --rule-soft:   #d6c8aa;
+
+      /* Cover palette */
+      --blue:        #4a7fa8;
+      --blue-deep:   #3a6a92;
+      /* Burnt-orange palette — saturated, all in the orange family (no peach, no brown) */
+      --orange-pale: #ee8b30;       /* still saturated orange, just brighter */
+      --orange-soft: #e87822;
+      --orange-mid:  #d97020;       /* classic burnt orange — reference shade */
+      --orange:      #c4621a;       /* deep burnt orange */
+      --orange-deep: #b25814;       /* deepest, still orange not brown */
+      --red:         #d96820;       /* deep burnt orange — pulled from the logo's darkest tile */
+      --cream-line:  #e8dab1;       /* staff lines on the cover art */
+
+      --serif:      'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+      --display:    'Cormorant Garamond', 'Hoefler Text', 'Times New Roman', serif;
+      --vintage:    'Playfair Display', 'Bodoni 72', 'Didot', serif;   /* vintage magazine display — bolder italic */
+      --mono:       'IBM Plex Mono', 'Courier New', monospace;
+      --type:       'Special Elite', 'American Typewriter', 'Courier New', monospace;  /* typewriter — for the mail-stamp feel under the logo */
+      --midcentury: 'DM Serif Display', 'Bodoni 72', 'Didot', 'Playfair Display', serif;  /* high-contrast modernist serif for chapter headers on pages 02–05 */
+
+      --page-w: 1300px;
+      --page-h: 1458px;                  /* unified page height — 90% of the prior 1620px */
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: light only; }
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--paper-edge);
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.55;
       font-feature-settings: "kern", "liga", "onum";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+    a { color: var(--ink); }
+    a:hover { color: var(--orange); }
+    p  { margin: 0 0 1em; }
+    ::selection { background: var(--orange); color: var(--paper); }
+
+    /* ─────────────── PAGE ─────────────── */
+    .page {
+      max-width: var(--page-w);
+      margin: 32px auto;
+      background: var(--paper);
+      position: relative;
+      box-shadow: 0 6px 32px rgba(28,26,24,0.10), 0 1px 0 rgba(28,26,24,0.04);
+      overflow: hidden;
     }
 
-    /* faint paper grain via radial noise */
-    body::before {
+    /* Photo-realistic aging — ONLY on the cover (not the inner pages) */
+    .page.cover {
+      background-color: #ebe1c8;          /* slightly darker, more aged cream */
+      background-image:
+        /* Subtle foxing — small irregular brown spots from age */
+        radial-gradient(ellipse 22px 18px at 12% 14%, rgba(125, 80, 35, 0.22), transparent 70%),
+        radial-gradient(ellipse 30px 24px at 84% 20%, rgba(125, 80, 35, 0.18), transparent 70%),
+        radial-gradient(ellipse 18px 24px at 26% 38%, rgba(125, 80, 35, 0.16), transparent 70%),
+        radial-gradient(ellipse 28px 22px at 76% 48%, rgba(125, 80, 35, 0.20), transparent 70%),
+        radial-gradient(ellipse 24px 20px at 14% 72%, rgba(125, 80, 35, 0.20), transparent 70%),
+        radial-gradient(ellipse 26px 22px at 88% 78%, rgba(125, 80, 35, 0.18), transparent 70%),
+        radial-gradient(ellipse 20px 26px at 42% 86%, rgba(125, 80, 35, 0.16), transparent 70%),
+        /* Larger soft warm washes */
+        radial-gradient(ellipse 280px 220px at 78% 30%, rgba(160, 110, 60, 0.10), transparent 70%),
+        radial-gradient(ellipse 240px 200px at 22% 68%, rgba(160, 110, 60, 0.09), transparent 70%);
+      box-shadow:
+        inset 0 0 0 20px #ffffff,                  /* bright white perimeter frame (matches page 01) */
+        inset 0 0 140px rgba(90, 60, 25, 0.18),    /* vintage vignette */
+        0 8px 36px rgba(28,26,24,0.18),
+        0 2px 8px rgba(28,26,24,0.10);
+    }
+
+    /* Natural irregular spine on the cover's LEFT edge — variable darkness, not uniform */
+    .page.cover::before {
       content: "";
-      position: fixed; inset: 0;
-      pointer-events: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 70px;
       background:
-        radial-gradient(circle at 18% 22%, rgba(120,90,40,0.04), transparent 40%),
-        radial-gradient(circle at 82% 78%, rgba(120,90,40,0.05), transparent 45%);
+        /* Stronger darkening at top (binding stress) */
+        radial-gradient(ellipse 80px 220px at 8px 8%, rgba(40, 25, 10, 0.5), transparent 80%),
+        /* Lighter middle (binding eases) */
+        radial-gradient(ellipse 70px 280px at 16px 50%, rgba(40, 25, 10, -0.05), transparent 80%),
+        /* Stronger darkening near bottom */
+        radial-gradient(ellipse 85px 200px at 5px 92%, rgba(40, 25, 10, 0.45), transparent 80%),
+        /* Sharp crease line — slightly off-center, irregular position */
+        linear-gradient(to right,
+          transparent 14px,
+          rgba(20, 10, 0, 0.35) 17px,
+          rgba(20, 10, 0, 0.45) 19px,
+          rgba(20, 10, 0, 0.25) 22px,
+          transparent 28px),
+        /* Base spine gradient */
+        linear-gradient(to right,
+          rgba(45, 28, 12, 0.55) 0%,
+          rgba(45, 28, 12, 0.32) 10px,
+          rgba(45, 28, 12, 0.14) 30px,
+          rgba(45, 28, 12, 0.04) 55px,
+          transparent 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Paper-grain texture overlay — only on the cover */
+    .page.cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.20  0 0 0 0 0.08  0 0 0 0.85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+      opacity: 0.10;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 29;
+    }
+    /* Page 06 — cover elements superimposed over an ORIGINAL CSS/SVG composition
+       of overlapping translucent rectangles + faint gray construction lines on a
+       cream paper background. No embedded photo; everything is inline in the HTML. */
+    .page.page-photo {
+      height: var(--page-h);
+      padding: 0;
+      background-color: #f1ebd9;
+      position: relative;
+    }
+    .page.page-photo .photo-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;          /* stretch the artwork to fit the page exactly, no cropping */
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .page.page-photo > .cover-body { position: relative; z-index: 1; }
+    /* 20px bright white perimeter frame, drawn ON TOP of all content so it
+       visually represents the "table" surface the torn-out page is laying on.
+       Anything that strays into this border area gets covered. Same 20px width
+       is applied to every page so the frames line up exactly. */
+    .page.page-photo::after,
+    .page.inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 20px solid #ffffff;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Page 01 (photo-cover) layout overrides — the "Before you teach, Inspire."
+       block is reformatted to fit the off-white panel on the RIGHT of the rainbow
+       beams, tucked snug under the bottom edge of the soundboard (keyboard + mixer)
+       in the artwork. The artwork is stretched to 1300×1458, so the soundboard
+       bottom edge sits at roughly y=590px on the page and the rainbow beams end
+       at roughly x=860px; the headline + sub + CTAs occupy the panel to the
+       right of that beam edge. Cover testimonials remain pinned to the bottom. */
+    .page.page-photo .vintage-art {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+      pointer-events: none;          /* let the underlying artwork receive cursor */
+    }
+    .page.page-photo .vintage-art > * { pointer-events: auto; }
+    .page.page-photo .vintage-headline-tucked {
+      position: absolute;
+      top: 706px;                     /* moved down ~1in (96px) from prior 610px */
+      right: 32px;                    /* hug the right edge of the cover */
+      left: auto;
+      width: 280px;                   /* narrower column, snug against the edge */
+      font-size: 38px;                /* sized down to fit the narrower column */
+      line-height: 1.0;
+      text-align: right;
+    }
+    .page.page-photo .vintage-bottom-condensed {
+      position: absolute;
+      top: 866px;                     /* moved down ~1in (96px) from prior 770px */
+      right: 32px;
+      width: 280px;
+      text-align: right;
+    }
+    .page.page-photo .vintage-sub-small { font-size: 15px; }
+    /* Buttons sized down + flush to the column so they fit the narrow panel. */
+    .page.page-photo .vintage-cta-small .btn {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      padding: 11px 14px;
+      gap: 8px;
+    }
+    .page.page-photo .vintage-cta-small .btn .arrow { font-size: 14px; }
+
+    /* All pages share the cover's height — uniform pamphlet feel. */
+    .page.cover {
+      height: var(--page-h);
+      padding: 0;
+    }
+    .page.inner {
+      height: var(--page-h);
+      padding: 40px 56px 48px;
+    }
+    .page.inner.pedagogy {
+      height: var(--page-h);
+      background-color: #c6d5e1;        /* faded powdery blue base — lighter, more chalk-like */
+      background-image:
+        /* Tonal variation — overlapping pools of slightly different blue shades */
+        radial-gradient(ellipse 540px 380px at 18% 22%, rgba(216, 226, 235, 0.55), transparent 70%),  /* lighter pool */
+        radial-gradient(ellipse 480px 360px at 82% 38%, rgba(168, 196, 220, 0.40), transparent 70%),  /* deeper pool */
+        radial-gradient(ellipse 420px 320px at 36% 78%, rgba(196, 214, 228, 0.45), transparent 70%),  /* mid pool */
+        radial-gradient(ellipse 360px 300px at 88% 84%, rgba(184, 206, 222, 0.40), transparent 70%),
+        /* Foxing spots — small irregular brown stains, slightly softer than before */
+        radial-gradient(ellipse 22px 18px at 8% 12%,  rgba(105, 70, 30, 0.14), transparent 70%),
+        radial-gradient(ellipse 28px 22px at 92% 18%, rgba(105, 70, 30, 0.12), transparent 70%),
+        radial-gradient(ellipse 18px 24px at 22% 38%, rgba(105, 70, 30, 0.10), transparent 70%),
+        radial-gradient(ellipse 26px 20px at 78% 48%, rgba(105, 70, 30, 0.12), transparent 70%),
+        radial-gradient(ellipse 22px 18px at 14% 68%, rgba(105, 70, 30, 0.12), transparent 70%),
+        radial-gradient(ellipse 26px 22px at 88% 76%, rgba(105, 70, 30, 0.10), transparent 70%),
+        radial-gradient(ellipse 20px 26px at 46% 88%, rgba(105, 70, 30, 0.09), transparent 70%),
+        /* Larger sun-faded warm washes */
+        radial-gradient(ellipse 320px 240px at 78% 30%, rgba(150, 110, 60, 0.08), transparent 70%),
+        radial-gradient(ellipse 260px 200px at 22% 70%, rgba(150, 110, 60, 0.07), transparent 70%);
+      box-shadow:
+        inset 0 0 0 20px #ffffff,                  /* bright white perimeter frame (matches page 01) */
+        inset 0 0 140px rgba(70, 60, 50, 0.14),    /* softer vintage vignette */
+        0 6px 32px rgba(28, 26, 24, 0.10),
+        0 1px 0 rgba(28, 26, 24, 0.04);
+      position: relative;
+    }
+    /* Paper-grain texture overlay on Pedagogy — same technique as the cover. */
+    .page.inner.pedagogy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.20  0 0 0 0 0.08  0 0 0 0.85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+      opacity: 0.08;
+      pointer-events: none;
+      mix-blend-mode: multiply;
       z-index: 1;
     }
+    /* All Pedagogy content must sit above the grain overlay */
+    .page.inner.pedagogy > * { position: relative; z-index: 2; }
 
-    a { color: var(--ink); }
-    a:hover { color: var(--accent); }
-
-    p { margin: 0 0 1em; }
-    ::selection { background: var(--accent); color: var(--paper); }
-
-    /* ───────────────────────── Masthead ───────────────────────── */
-    .masthead {
-      border-bottom: 1px solid var(--rule);
+    /* ─────────────── Page 03 — The Offering: faded vintage yellow ─────────────── */
+    .page.inner#offering {
+      background-color: #f0e0a8;        /* lighter vintage parchment yellow — less mustard */
+      background-image:
+        /* Tonal variation — overlapping pools of slightly different yellow tones */
+        radial-gradient(ellipse 560px 400px at 16% 20%, rgba(250, 238, 178, 0.55), transparent 70%),  /* light cream-yellow pool */
+        radial-gradient(ellipse 500px 380px at 84% 36%, rgba(218, 188, 110, 0.40), transparent 70%),  /* deeper amber pool — softened */
+        radial-gradient(ellipse 440px 340px at 34% 76%, rgba(240, 218, 144, 0.42), transparent 70%),  /* mid pool */
+        radial-gradient(ellipse 380px 320px at 88% 82%, rgba(228, 200, 130, 0.40), transparent 70%),
+        radial-gradient(ellipse 320px 260px at 50% 50%, rgba(255, 244, 200, 0.30), transparent 70%),  /* central highlight */
+        /* Foxing spots — small darker brown stains, more numerous + more visible */
+        radial-gradient(ellipse 24px 20px at 8% 10%,  rgba(110, 70, 25, 0.24), transparent 70%),
+        radial-gradient(ellipse 30px 24px at 92% 16%, rgba(110, 70, 25, 0.22), transparent 70%),
+        radial-gradient(ellipse 20px 26px at 22% 36%, rgba(110, 70, 25, 0.20), transparent 70%),
+        radial-gradient(ellipse 28px 22px at 78% 46%, rgba(110, 70, 25, 0.22), transparent 70%),
+        radial-gradient(ellipse 24px 20px at 14% 66%, rgba(110, 70, 25, 0.22), transparent 70%),
+        radial-gradient(ellipse 28px 24px at 88% 74%, rgba(110, 70, 25, 0.20), transparent 70%),
+        radial-gradient(ellipse 22px 28px at 46% 86%, rgba(110, 70, 25, 0.18), transparent 70%),
+        radial-gradient(ellipse 18px 16px at 38% 14%, rgba(110, 70, 25, 0.18), transparent 70%),  /* new spot */
+        radial-gradient(ellipse 26px 18px at 62% 26%, rgba(110, 70, 25, 0.18), transparent 70%),  /* new spot */
+        radial-gradient(ellipse 16px 22px at 6% 50%, rgba(110, 70, 25, 0.20), transparent 70%),   /* new spot */
+        radial-gradient(ellipse 20px 24px at 70% 92%, rgba(110, 70, 25, 0.18), transparent 70%),  /* new spot */
+        /* Larger sun-faded brown washes — stronger for visible aging */
+        radial-gradient(ellipse 360px 280px at 78% 30%, rgba(135, 90, 35, 0.14), transparent 70%),
+        radial-gradient(ellipse 300px 240px at 22% 72%, rgba(135, 90, 35, 0.13), transparent 70%),
+        radial-gradient(ellipse 280px 220px at 50% 8%, rgba(135, 90, 35, 0.10), transparent 70%);  /* top edge wash */
+      box-shadow:
+        inset 0 0 0 20px #ffffff,                  /* bright white perimeter frame (matches page 01) */
+        inset 0 0 160px rgba(90, 65, 30, 0.24),    /* deeper vintage vignette */
+        inset 0 0 60px rgba(90, 65, 30, 0.16),     /* tighter edge fade */
+        0 6px 32px rgba(28, 26, 24, 0.10),
+        0 1px 0 rgba(28, 26, 24, 0.04);
       position: relative;
-      z-index: 2;
     }
-    .masthead-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 18px 40px;
+    .page.inner#offering::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.18  0 0 0 0 0.06  0 0 0 0.90 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+      opacity: 0.14;                /* heavier grain for stronger aged feel */
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+    .page.inner#offering > * { position: relative; z-index: 2; }
+
+    /* ─────────────── Page 04 — Survey: faded vintage powdery green ─────────────── */
+    .page.inner#survey {
+      background-color: #a4c08a;        /* faded powdery green — sampled and softened */
+      background-image:
+        /* Tonal variation — overlapping pools of slightly different green tones */
+        radial-gradient(ellipse 560px 400px at 16% 20%, rgba(196, 220, 174, 0.55), transparent 70%),  /* light cream-green pool */
+        radial-gradient(ellipse 500px 380px at 84% 36%, rgba(132, 168, 110, 0.42), transparent 70%),  /* deeper forest pool */
+        radial-gradient(ellipse 440px 340px at 34% 76%, rgba(174, 200, 152, 0.45), transparent 70%),  /* mid pool */
+        radial-gradient(ellipse 380px 320px at 88% 82%, rgba(154, 184, 130, 0.42), transparent 70%),
+        radial-gradient(ellipse 320px 260px at 50% 50%, rgba(212, 230, 192, 0.30), transparent 70%),  /* central highlight */
+        /* Foxing spots — small darker brown stains for age */
+        radial-gradient(ellipse 24px 20px at 8% 10%,  rgba(80, 55, 22, 0.24), transparent 70%),
+        radial-gradient(ellipse 30px 24px at 92% 16%, rgba(80, 55, 22, 0.22), transparent 70%),
+        radial-gradient(ellipse 20px 26px at 22% 36%, rgba(80, 55, 22, 0.20), transparent 70%),
+        radial-gradient(ellipse 28px 22px at 78% 46%, rgba(80, 55, 22, 0.22), transparent 70%),
+        radial-gradient(ellipse 24px 20px at 14% 66%, rgba(80, 55, 22, 0.22), transparent 70%),
+        radial-gradient(ellipse 28px 24px at 88% 74%, rgba(80, 55, 22, 0.20), transparent 70%),
+        radial-gradient(ellipse 22px 28px at 46% 86%, rgba(80, 55, 22, 0.18), transparent 70%),
+        radial-gradient(ellipse 18px 16px at 38% 14%, rgba(80, 55, 22, 0.18), transparent 70%),
+        radial-gradient(ellipse 26px 18px at 62% 26%, rgba(80, 55, 22, 0.18), transparent 70%),
+        radial-gradient(ellipse 16px 22px at 6% 50%, rgba(80, 55, 22, 0.20), transparent 70%),
+        radial-gradient(ellipse 20px 24px at 70% 92%, rgba(80, 55, 22, 0.18), transparent 70%),
+        /* Larger sun-faded brown washes — visible aging */
+        radial-gradient(ellipse 360px 280px at 78% 30%, rgba(105, 70, 30, 0.14), transparent 70%),
+        radial-gradient(ellipse 300px 240px at 22% 72%, rgba(105, 70, 30, 0.13), transparent 70%),
+        radial-gradient(ellipse 280px 220px at 50% 8%, rgba(105, 70, 30, 0.10), transparent 70%);
+      box-shadow:
+        inset 0 0 0 20px #ffffff,                  /* bright white perimeter frame (matches page 01) */
+        inset 0 0 160px rgba(60, 50, 25, 0.24),    /* deep vintage vignette */
+        inset 0 0 60px rgba(60, 50, 25, 0.16),     /* tighter edge fade */
+        0 6px 32px rgba(28, 26, 24, 0.10),
+        0 1px 0 rgba(28, 26, 24, 0.04);
+      position: relative;
+    }
+    .page.inner#survey::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0 0.08  0 0 0 0.90 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+      opacity: 0.14;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+    .page.inner#survey > * { position: relative; z-index: 2; }
+    /* Form boxes on Survey use the cover's lighter cream so they read clean against
+       the powdery green (var(--paper) tan was reading too brown). */
+    .page.inner#survey .opt,
+    .page.inner#survey .opt .marker,
+    .page.inner#survey .field {
+      background: #ebe1c8;
+    }
+    .page.inner#survey .opt input:checked ~ .marker::after {
+      background: #ebe1c8;
+    }
+
+    /* ─────────────── Page 05 — Correspondence: faded vintage powdery purple ─────────────── */
+    .page.inner#correspondence {
+      background-color: #b5a8c8;        /* faded powdery lavender base */
+      background-image:
+        /* Tonal variation — overlapping pools of slightly different purple tones */
+        radial-gradient(ellipse 560px 400px at 16% 20%, rgba(208, 196, 220, 0.55), transparent 70%),  /* lighter mauve pool */
+        radial-gradient(ellipse 500px 380px at 84% 36%, rgba(150, 134, 170, 0.42), transparent 70%),  /* deeper plum pool */
+        radial-gradient(ellipse 440px 340px at 34% 76%, rgba(186, 172, 200, 0.45), transparent 70%),  /* mid pool */
+        radial-gradient(ellipse 380px 320px at 88% 82%, rgba(168, 152, 188, 0.42), transparent 70%),
+        radial-gradient(ellipse 320px 260px at 50% 50%, rgba(220, 210, 232, 0.30), transparent 70%),  /* central highlight */
+        /* Foxing spots — small darker brown stains for age */
+        radial-gradient(ellipse 24px 20px at 8% 10%,  rgba(70, 50, 30, 0.24), transparent 70%),
+        radial-gradient(ellipse 30px 24px at 92% 16%, rgba(70, 50, 30, 0.22), transparent 70%),
+        radial-gradient(ellipse 20px 26px at 22% 36%, rgba(70, 50, 30, 0.20), transparent 70%),
+        radial-gradient(ellipse 28px 22px at 78% 46%, rgba(70, 50, 30, 0.22), transparent 70%),
+        radial-gradient(ellipse 24px 20px at 14% 66%, rgba(70, 50, 30, 0.22), transparent 70%),
+        radial-gradient(ellipse 28px 24px at 88% 74%, rgba(70, 50, 30, 0.20), transparent 70%),
+        radial-gradient(ellipse 22px 28px at 46% 86%, rgba(70, 50, 30, 0.18), transparent 70%),
+        radial-gradient(ellipse 18px 16px at 38% 14%, rgba(70, 50, 30, 0.18), transparent 70%),
+        radial-gradient(ellipse 26px 18px at 62% 26%, rgba(70, 50, 30, 0.18), transparent 70%),
+        radial-gradient(ellipse 16px 22px at 6% 50%, rgba(70, 50, 30, 0.20), transparent 70%),
+        radial-gradient(ellipse 20px 24px at 70% 92%, rgba(70, 50, 30, 0.18), transparent 70%),
+        /* Larger sun-faded brown washes */
+        radial-gradient(ellipse 360px 280px at 78% 30%, rgba(95, 70, 45, 0.14), transparent 70%),
+        radial-gradient(ellipse 300px 240px at 22% 72%, rgba(95, 70, 45, 0.13), transparent 70%),
+        radial-gradient(ellipse 280px 220px at 50% 8%, rgba(95, 70, 45, 0.10), transparent 70%);
+      box-shadow:
+        inset 0 0 0 20px #ffffff,                  /* bright white perimeter frame (matches page 01) */
+        inset 0 0 160px rgba(55, 40, 30, 0.24),    /* deep vintage vignette */
+        inset 0 0 60px rgba(55, 40, 30, 0.16),     /* tighter edge fade */
+        0 6px 32px rgba(28, 26, 24, 0.10),
+        0 1px 0 rgba(28, 26, 24, 0.04);
+      position: relative;
+      display: flex;                /* allows colophon-band to push to bottom */
+      flex-direction: column;
+    }
+    .page.inner#correspondence::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.28  0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0 0.90 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+      opacity: 0.14;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+    .page.inner#correspondence > * { position: relative; z-index: 2; }
+    /* Form boxes on Correspondence — same lighter cream as Survey */
+    .page.inner#correspondence .field {
+      background: #ebe1c8;
+    }
+    /* The colophon-band lives INSIDE Correspondence as its bottom section.
+       Negative margins extend it to the page edges so it spans full width
+       and reaches the bottom edge of the page. */
+    .page.inner#correspondence .colophon-band {
+      margin-top: auto;
+      /* Negative margins reduced by 20px so the band stops at the inner edge
+         of the page's white perimeter frame instead of covering it. */
+      margin-left: -36px;
+      margin-right: -36px;
+      margin-bottom: -28px;
+      padding: 24px 56px 20px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .page.inner#correspondence .colophon-band .colophon-grid {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .page.inner#correspondence .colophon-band .colophon-bottom {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 24px;
-    }
-    .masthead .imprint,
-    .masthead .edition {
+      flex-wrap: wrap;
+      padding-top: 12px;
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
+      font-size: 10px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-mute);
-    }
-    .masthead .imprint { text-align: left; }
-    .masthead .edition { text-align: right; }
-    .masthead .wordmark {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: clamp(28px, 3vw, 38px);
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      text-align: center;
-      line-height: 1;
-    }
-    .masthead .wordmark .ornament {
-      display: inline-block;
-      transform: translateY(-3px);
-      margin: 0 6px;
-      font-style: italic;
-      color: var(--accent);
-      font-weight: 400;
-      letter-spacing: 0;
+      color: rgba(250, 246, 236, 0.45);
     }
 
-    .sub-rule {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 10px 40px 14px;
+    /* ── Vertical condensing of Correspondence content so the bottom black
+          colophon band remains visible within the 1458px page height.
+          All overrides scoped to #correspondence — Pedagogy/Offering/Survey
+          retain their original generous sizing. ── */
+    .page.inner#correspondence .page-title {
+      font-size: clamp(28px, 3.4vw, 40px);
+      margin: 8px 0 10px;
+    }
+    .page.inner#correspondence .standfirst {
+      font-size: 17px;
+      line-height: 1.32;
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+    }
+    .page.inner#correspondence .corr-grid {
+      gap: 44px;
+    }
+    .page.inner#correspondence .corr-letter {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .page.inner#correspondence .corr-letter p {
+      margin: 0 0 0.75em;
+    }
+    .page.inner#correspondence .corr-letter .salutation {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .page.inner#correspondence .corr-letter .signoff {
+      margin-top: 16px;
+      font-size: 15px;
+    }
+    .page.inner#correspondence .corr-letter .signature {
+      font-size: 22px;
+      margin-top: 4px;
+    }
+    .page.inner#correspondence .intake {
+      padding: 24px 26px;
+    }
+    .page.inner#correspondence .intake h3 {
+      font-size: 26px;
+      margin: 0 0 4px;
+    }
+    .page.inner#correspondence .intake .commit {
+      margin-bottom: 16px;
+    }
+    .page.inner#correspondence .intake-fields {
+      gap: 12px;
+    }
+    .page.inner#correspondence .submit-row {
+      margin-top: 4px;
+    }
+    .page.inner#correspondence .colophon-band {
+      padding: 18px 56px 14px;
+    }
+    .page.inner#correspondence .colophon-band .colophon-grid {
+      gap: 24px;
+      padding-bottom: 12px;
+    }
+
+    /* ─────────────── Full-width video block (Page 02 — Pedagogy) ─────────────── */
+    .video-block {
+      margin: 10px 0 14px;
+      position: relative;
+    }
+    .video-frame {
+      position: relative;
+      /* Bleed to the inner edge of the page's 20px white perimeter frame —
+         page has 56px horizontal padding, so -36px margins land the video
+         flush with the visible blue page edges. */
+      margin-left: -36px;
+      margin-right: -36px;
+      width: auto;
+      aspect-ratio: 21 / 9;          /* widescreen — more compact than 16:9 */
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(60, 50, 40, 0.6), transparent 60%),
+        radial-gradient(ellipse at 25% 75%, rgba(40, 30, 20, 0.5), transparent 55%),
+        linear-gradient(135deg, #2a221a 0%, #1a1410 100%);
+      border: 1px solid var(--ink);
+      border-left: none;             /* edges meet the page, no inner border */
+      border-right: none;
+      box-shadow: 0 8px 24px rgba(28, 26, 24, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .video-frame .play-btn {
+      width: 110px;
+      height: 110px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 200ms ease, transform 200ms ease;
+    }
+    .video-frame .play-btn::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 32px solid var(--ink);
+      border-top: 20px solid transparent;
+      border-bottom: 20px solid transparent;
+      margin-left: 10px;
+    }
+    .video-frame:hover .play-btn { background: var(--orange-mid); transform: scale(1.04); }
+    .video-frame .watch-label {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      font-family: var(--type);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+    .video-frame .watch-label::before {
+      content: "● ";
+      color: var(--orange-mid);
+    }
+    .video-frame .duration {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--paper);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 5px 10px;
+      border: 1px solid rgba(250, 246, 236, 0.25);
+    }
+    .video-frame .caption-corner {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 236, 0.7);
+    }
+    .video-caption {
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 32px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--rule);
+    }
+    .video-caption .title {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink);
+      line-height: 1.3;
+      max-width: 60ch;
+    }
+    .video-caption .title em { color: var(--orange-mid); }
+    .video-caption .meta {
       font-family: var(--mono);
       font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
-      position: relative;
-      z-index: 2;
-    }
-    .sub-rule .lhs { font-style: normal; }
-    .sub-rule .rhs em {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 14px;
-      letter-spacing: 0.02em;
-      color: var(--ink-soft);
-      text-transform: none;
-    }
-
-    /* ───────────────────────── Wrap ───────────────────────── */
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 40px;
-      position: relative;
-      z-index: 2;
-    }
-    .narrow {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .eyebrow::before, .eyebrow.centered::after {
-      content: "";
-      display: inline-block;
-      width: 32px;
-      height: 1px;
-      background: var(--accent);
-    }
-    .eyebrow.centered { justify-content: center; }
-
-    h1, h2, h3, h4 {
-      font-family: var(--display);
-      font-weight: 500;
-      color: var(--ink);
-      margin: 0;
-      letter-spacing: -0.005em;
+      color: var(--ink-mute);
+      white-space: nowrap;
     }
 
-    /* ───────────────────────── Hero ───────────────────────── */
-    .hero {
-      padding: 80px 0 64px;
-      border-bottom: 1px solid var(--rule);
+    /* ─────────────── COVER ─────────────── */
+    .cover-body {
       position: relative;
+      width: 100%;
+      min-height: var(--page-h);   /* matches all other pages */
+      display: flex;
+      flex-direction: column;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 56px;
-      align-items: end;
-    }
-    .hero-head h1 {
-      font-size: clamp(46px, 6.4vw, 92px);
-      line-height: 0.98;
-      font-weight: 500;
-      letter-spacing: -0.018em;
-      margin-top: 24px;
-      max-width: 14ch;
-    }
-    .hero-head h1 em {
-      font-style: italic;
-      color: var(--accent);
-      font-weight: 400;
-    }
-    .hero-body {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 64px;
-      align-items: start;
-      padding-top: 8px;
-      border-top: 1px solid var(--rule);
-      margin-top: 36px;
-      padding-top: 28px;
-    }
-    .hero-body .lede {
-      font-family: var(--display);
-      font-size: clamp(22px, 2.1vw, 28px);
-      line-height: 1.35;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.002em;
-    }
-    .hero-body .lede::first-letter {
-      font-size: 1.6em;
-      font-weight: 600;
-      color: var(--accent);
-      padding-right: 4px;
-    }
-    .hero-body .meta {
-      font-family: var(--serif);
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-    }
-    .hero-body .meta .from {
+
+    /* Roman stat line at very top */
+    .roman-stat-line {
+      margin: 18px 64px 0;
+      padding-bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      border-bottom: 1px solid var(--rule);
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-mute);
-      display: block;
-      margin-bottom: 12px;
+      position: relative;
+      z-index: 7;
+    }
+    .roman-stat-line .num {
+      font-family: var(--vintage);       /* clean Playfair italic serif */
+      font-style: italic;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0;
+      color: var(--red);
+      text-transform: none;
+      line-height: 1;
+    }
+    .roman-stat-line .num em {
+      color: var(--red);
+      font-style: italic;
+      font-weight: 800;
+    }
+    .roman-stat-line .lbl em {
+      font-family: var(--display);
+      font-style: italic;
+      text-transform: none;
+      font-size: 15px;
+      letter-spacing: 0;
+      color: var(--ink-soft);
     }
 
-    .cta-row {
-      margin-top: 36px;
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-      align-items: center;
+    /* TOC at top-left */
+    .vintage-toc {
+      position: absolute;
+      top: 176px;            /* sits just above the top blue rectangle in the column art */
+      left: 64px;
+      z-index: 5;
     }
-    .btn {
+    .vintage-toc a {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+      padding: 5px 0;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.2;
+      transition: transform 0.18s ease;
+    }
+    /* Playfully staggered — each item nudged in a different direction with a tiny tilt */
+    .vintage-toc a:nth-child(1) { transform: translateX(0)   rotate(-0.6deg); }
+    .vintage-toc a:nth-child(2) { transform: translateX(18px) rotate(0.5deg); }
+    .vintage-toc a:nth-child(3) { transform: translateX(6px)  rotate(-0.4deg); }
+    .vintage-toc a:nth-child(4) { transform: translateX(24px) rotate(0.7deg); }
+    /* Roman numeral markers — clean italic serif, bold, compact */
+    .vintage-toc .num {
+      font-family: var(--vintage);     /* Playfair Display — clean italic serif */
+      font-size: 11px;
+      letter-spacing: 0;
+      color: var(--red);
+      font-style: italic;
+      font-weight: 800;
+      width: 22px;
+      text-align: right;
+    }
+    .vintage-toc a:hover { color: var(--orange); }
+
+    /* Masthead top-right — italic "sonokinetic" wordmark OVERLAID on a tight cluster
+       of 6 vertical orange "spine" tiles (all the same saturated burnt orange, just a
+       subtle stepped silhouette at the top). Small-caps serif tagline sits centered
+       below the wordmark. Mid-century Swiss/Saul-Bass editorial reference. */
+    /* Masthead per spec: 5 uniform vertical orange "spine" bars with a subtle stepped
+       top silhouette. The italic "sonokinetic" wordmark sits OVERLAID on top of the
+       bars (front layer). Small-caps serif tagline beneath. */
+    .vintage-mast {
+      position: absolute;
+      top: 36px;
+      right: 56px;
+      z-index: 5;
+      width: 408px;            /* scaled up to match the larger 80px wordmark width */
+      text-align: center;
+    }
+    .vintage-tile-stack {
+      position: relative;
+      width: 100%;
+      height: 198px;
+    }
+    .vintage-tiles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .vintage-tiles .tile {
+      position: absolute;
+      width: 84px;
+      opacity: 0.93;
+      box-shadow: inset 0 0 14px rgba(96, 38, 6, 0.10);
+      transform-origin: bottom center;
+    }
+    /* 5 × 84px tiles stepping 80px each (4px overlap) → 404px cluster, centered in
+       the 408px mast. All heights scaled proportionally with the larger wordmark. */
+    /* Original tile arrangement — restored for the logo as it appears on page 01
+       (the artwork cover / .page.page-photo). */
+    .vintage-tiles .t1 { left: 0;    height: 132px; bottom: 20px; background: #d96820; transform: rotate(-1.8deg); }  /* deep burnt */
+    .vintage-tiles .t2 { left: 80px;  height: 174px; bottom: 4px;  background: #ec7a22; transform: rotate(1.2deg);  }  /* classic */
+    .vintage-tiles .t3 { left: 160px; height: 138px; bottom: 24px; background: #ff9132; transform: rotate(-2.4deg); }  /* bright tangerine */
+    .vintage-tiles .t4 { left: 240px; height: 168px; bottom: 0;    background: #e26818; transform: rotate(0.8deg);  }  /* medium burnt */
+    .vintage-tiles .t5 { left: 320px; height: 136px; bottom: 16px; background: #f48a28; transform: rotate(-1.6deg); }  /* sunset */
+
+    /* Page 06 only — tiles reordered lightest → darkest, unified to a single 1° tilt
+       (matching the prior t2/t4 angle), and stepped progressively taller from left
+       to right. Shared baseline so the height progression reads cleanly. */
+    .page.cover .vintage-tiles .t1 { height: 120px; bottom: 0; background: #ff9132; transform: rotate(1deg); }  /* bright tangerine — lightest */
+    .page.cover .vintage-tiles .t2 { height: 140px; bottom: 0; background: #f48a28; transform: rotate(1deg); }  /* sunset */
+    .page.cover .vintage-tiles .t3 { height: 160px; bottom: 0; background: #ec7a22; transform: rotate(1deg); }  /* classic orange */
+    .page.cover .vintage-tiles .t4 { height: 180px; bottom: 0; background: #e26818; transform: rotate(1deg); }  /* medium burnt */
+    .page.cover .vintage-tiles .t5 { height: 198px; bottom: 0; background: #d96820; transform: rotate(1deg); }  /* deep burnt — darkest */
+
+    /* Wordmark — heavier Playfair Display italic for vintage magazine weight, with a
+       two-axis letterpress text-shadow and tight tracking. */
+    .vintage-logo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 44px;
+      z-index: 1;
+      margin: 0;
+      font-family: var(--vintage);     /* Playfair Display — bolder, more retro */
+      font-size: 80px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.024em;
+      color: var(--ink);
+      text-align: center;
+      text-shadow:
+        0 1px 0 rgba(28, 26, 24, 0.22),
+        1px 0 0 rgba(28, 26, 24, 0.10),
+        0 0 1px rgba(28, 26, 24, 0.30);
+    }
+    /* Small vintage flourish — thin red rule under the tagline like a periodical mark */
+    .vintage-logo::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -10px;
+      width: 36px;
+      height: 1.5px;
+      background: var(--red);
+      opacity: 0.7;
+    }
+    .vintage-mast-meta {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ── Cover art: column on left, blue band middle, focal right ── */
+    .vintage-art {
+      position: relative;
+      width: 100%;
+      height: 760px;               /* taller art block to fill the 2160px cover */
+      margin-top: 280px;           /* leaves room for the larger masthead above */
+    }
+
+    /* Vertical column of staff blocks on left */
+    .vintage-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 64px;
+      width: 180px;
+      z-index: 2;
+    }
+    .vintage-column svg {
+      width: 100%; height: 100%; display: block;
+    }
+
+    /* Horizontal blue band — inset 20px on each side so it stops at the inner
+       edge of the page's white perimeter frame (the "table" must stay clean). */
+    .vintage-band {
+      position: absolute;
+      top: 38%;
+      left: 20px;
+      right: 20px;
+      height: 130px;
+      z-index: 1;
+    }
+    .vintage-band svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+
+    /* Right focal element — square-in-square */
+    .vintage-focal {
+      position: absolute;
+      top: calc(38% - 30px);
+      right: 240px;
+      width: 188px;
+      height: 188px;
+      z-index: 3;
+    }
+    .vintage-focal svg { width: 100%; height: 100%; display: block; }
+
+    /* Headline tucked at right under the focal — Playfair Display heaviest,
+       UPRIGHT on "Before you teach," and ITALIC on "inspire." for emphasis contrast. */
+    .vintage-headline-tucked {
+      position: absolute;
+      top: calc(38% + 178px);
+      right: 64px;
+      left: auto;
+      width: 540px;
+      z-index: 4;
+      font-family: var(--vintage);
+      font-size: 64px;
+      line-height: 1.02;
+      font-weight: 900;
+      font-style: normal;             /* upright, not italic */
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.02em;
+      text-align: right;
+      text-shadow:
+        0 1px 0 rgba(28, 26, 24, 0.18),
+        1px 0 0 rgba(28, 26, 24, 0.08);
+    }
+    .vintage-headline-tucked em {
+      font-style: italic;
+      color: var(--red);
+      font-weight: 900;
+      text-shadow:
+        0 1px 0 rgba(217, 104, 32, 0.22),
+        1px 0 0 rgba(217, 104, 32, 0.10);
+    }
+    .vintage-headline-tucked .period-blk {
+      color: var(--red);
+    }
+
+    /* Subhead + CTAs below headline */
+    .vintage-bottom-condensed {
+      position: absolute;
+      top: calc(38% + 308px);
+      right: 64px;
+      width: 360px;
+      z-index: 4;
+      text-align: right;
+    }
+    .vintage-sub-small {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+      text-wrap: balance;
+    }
+    .vintage-cta-small {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    /* ── Cover testimonials + Trustpilot badge at bottom of cover ── */
+    .cover-testimonials {
+      position: absolute;
+      bottom: 16px;
+      left: 64px;
+      right: 64px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      /* Single row: left review | center column (middle quote + badge stacked) | right review.
+         align-items: end so the badge bottom in the center column lines up exactly with the
+         bottom edges of the left/right reviews. Center column uses flex so the middle
+         testimonial sits snug above the badge with no gap. */
+      gap: 0 32px;
+      align-items: end;
+      z-index: 5;
+    }
+    /* On the original blue-staff cover (now page 06), shift the testimonials in
+       20px from the bottom edge so they don't intrude on the new white frame.
+       Photo-cover (page 01) has no frame, so its testimonials stay at 16px. */
+    .page.cover .cover-testimonials {
+      bottom: 36px;
+    }
+    .tm-center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: end;         /* explicitly pin to bottom of grid row */
+      gap: 6px;
+    }
+    .tm {
+      margin: 0;
+      max-width: 320px;
+    }
+    /* Left/right testimonials flank the center column; the middle testimonial sits
+       inside the center column (alongside the badge) so no grid-area placement needed. */
+    .tm-top   { max-width: 320px; text-align: center; }
+    .tm-left  { text-align: right;  justify-self: end; }
+    .tm-right { text-align: left;   justify-self: start; }
+    .tm .mark {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 44px;
+      line-height: 0.6;
+      color: var(--orange);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .tm-top .mark { text-align: center; }
+    .tm-left .mark { text-align: right; }
+    .tm blockquote {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #000;                /* darkened — pure black for stronger contrast over busy backgrounds */
+      font-weight: 600;           /* heavier weight so the writing reads darker */
+      letter-spacing: -0.002em;
+    }
+    .tm blockquote em { color: var(--orange); }
+    .tm .attr {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);     /* darkened from --ink-mute */
+      line-height: 1.6;
+    }
+    .tm .attr .name {
+      display: block;
+      color: #000;                /* darkened from --ink */
+      font-weight: 600;
+    }
+
+    /* Wider, shorter Trustpilot badge — stars + wordmark + rating all in ONE row */
+    .trustpilot {
+      grid-area: badge;
+      justify-self: center;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      min-width: 420px;
+      max-width: 460px;
+    }
+    .tp-mark {
+      display: flex;
+      flex-direction: column;          /* stars stacked over wordmark, in a tight left block */
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .tp-stars {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .star {
+      width: 16px;
+      height: 16px;
+      background: #00b67a;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .star::after {
+      content: "★";
+      color: #ffffff;
+      font-size: 11px;
+      line-height: 16px;
+      width: 16px;
+      height: 16px;
+      position: absolute;
+      inset: 0;
+      text-align: center;
+    }
+    .tp-word {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+    .tp-rating {
+      display: flex;
+      flex-direction: column;          /* rating column on the right, separated by a rule */
+      align-items: flex-start;
+      gap: 2px;
+      font-family: var(--mono);
+      font-size: 9px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 18px 28px;
-      border: 1px solid var(--ink);
+      color: var(--ink-mute);
+      line-height: 1.3;
+      border-left: 1px solid var(--rule);
+      padding-left: 16px;
+      flex: 1;
+    }
+    .tp-rating strong {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px;
+      letter-spacing: 0;
+      font-family: var(--display);
+      font-style: italic;
+    }
+    .tp-rating .tp-reviews {
+      font-size: 8.5px;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 13px 22px;
       background: var(--ink);
       color: var(--paper);
+      border: 1px solid var(--ink);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease;
+      gap: 12px;
       cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
     }
-    .btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper);
-    }
+    .btn:hover { background: var(--orange); border-color: var(--orange); color: var(--paper); }
     .btn .arrow {
       font-family: var(--display);
       font-style: italic;
@@ -273,812 +1106,1013 @@
     }
     .btn.ghost:hover {
       background: transparent;
-      color: var(--accent);
-      border-color: var(--accent);
+      color: var(--orange);
+      border-color: var(--orange);
     }
-    .link {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 4px;
-    }
-    .link:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* ───────────────────────── Persistent capture strip ───────────────────────── */
-    .strip {
-      background: var(--ink);
-      color: var(--paper);
-      border-bottom: 1px solid var(--ink);
-      position: relative;
-      z-index: 2;
-    }
-    .strip-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 22px 40px;
+    /* ─────────────── INNER PAGE COMPONENTS ─────────────── */
+
+    /* Folio: page header at top of inner pages */
+    .folio {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-    .strip-msg {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 20px;
-      line-height: 1.3;
-      color: var(--paper);
-      max-width: 60ch;
-    }
-    .strip-msg .label {
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 48px;
       font-family: var(--mono);
-      font-style: normal;
       font-size: 10.5px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent-tint);
-      display: block;
-      margin-bottom: 6px;
+      color: var(--ink-mute);
     }
-    .strip .btn-pair { display: flex; gap: 14px; flex-wrap: wrap; }
-    .strip .btn {
-      background: transparent;
-      color: var(--paper);
-      border-color: var(--paper);
+    .folio .pg { color: var(--ink); }
+    .folio .pg em {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 18px;
+      letter-spacing: 0;
+      color: var(--red);
+      text-transform: none;
     }
-    .strip .btn:hover {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-    .strip .btn.primary {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-    .strip .btn.primary:hover {
-      background: var(--accent);
-      color: var(--paper);
-      border-color: var(--accent);
+    .folio .section-title { color: var(--ink-soft); }
+    .folio .ed em {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0;
+      color: var(--ink-soft);
+      text-transform: none;
     }
 
-    /* ───────────────────────── Generic section ───────────────────────── */
-    .section {
-      padding: 110px 0;
-      border-bottom: 1px solid var(--rule);
-      position: relative;
-    }
-    .section-head {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 60px;
-      margin-bottom: 56px;
-      align-items: start;
-    }
-    .section-head .marker {
+    /* Section title in display font */
+    .page-eyebrow {
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-mute);
-      padding-top: 14px;
-      border-top: 2px solid var(--ink);
+      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
     }
-    .section-head h2 {
-      font-size: clamp(34px, 4.4vw, 56px);
-      line-height: 1.05;
-      font-weight: 500;
-      letter-spacing: -0.012em;
+    .page-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      background: var(--orange);
+    }
+    .page-title {
+      font-family: var(--midcentury);   /* midcentury-modern high-contrast serif for chapter headers */
+      font-size: clamp(36px, 4.6vw, 56px);
+      font-weight: 400;                 /* DM Serif Display ships only at 400 — heaviness comes from its design */
+      letter-spacing: -0.005em;         /* relax slightly — Didone faces don't want tight tracking */
+      line-height: 1.02;
       max-width: 22ch;
+      margin: 14px 0 18px;
     }
-    .section-head h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
-    .section-head .standfirst {
-      font-family: var(--display);
-      font-size: 22px;
-      line-height: 1.4;
-      color: var(--ink-soft);
+    .page-title em {
       font-style: italic;
-      margin-top: 22px;
-      max-width: 54ch;
+      color: var(--orange);
+      font-weight: 400;
     }
-
-    /* ───────────────────────── Trust block ───────────────────────── */
-    .trust .quotes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--rule);
+    .standfirst {
+      font-family: var(--display);
+      font-size: 20px;
+      line-height: 1.35;
+      font-style: italic;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--rule);
     }
-    .quote {
-      padding: 44px 36px;
-      border-right: 1px solid var(--rule);
+    .standfirst::first-letter {
+      font-size: 1.4em;
+      color: var(--red);
+      font-style: italic;
     }
-    .quote:last-child { border-right: 0; }
+
+    /* Multi-column article layout for Pedagogy */
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .article {
+      border-top: 2px solid var(--ink);
+      padding-top: 8px;
+    }
+    .article .roman {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .article h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .article .body {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .article .body .first-line {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    /* Testimony quotes block — appears on Pedagogy page */
+    .quotes-block {
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+    }
+    .quotes-block .quotes-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 28px;
+    }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .quote {
+      margin: 0;
+    }
     .quote .mark {
       font-family: var(--display);
       font-style: italic;
-      font-size: 56px;
+      font-size: 60px;
       line-height: 0.6;
-      color: var(--accent);
+      color: var(--orange);
       display: block;
       margin-bottom: 8px;
     }
     .quote blockquote {
-      margin: 0 0 22px;
+      margin: 0 0 14px;
       font-family: var(--display);
-      font-size: 22px;
-      line-height: 1.35;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.4;
       color: var(--ink);
-      font-weight: 400;
+      letter-spacing: -0.002em;
     }
+    .quote blockquote em { color: var(--orange); }
     .quote .attr {
       font-family: var(--mono);
       font-size: 10.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink-mute);
+      line-height: 1.6;
     }
-    .quote .attr .name { color: var(--ink); display: block; margin-bottom: 4px; }
-
-    .credibility {
-      margin-top: 56px;
-      text-align: center;
-    }
-    .credibility .ornament {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 28px;
-      color: var(--accent);
-      letter-spacing: 0.4em;
-      margin-bottom: 18px;
-    }
-    .credibility p {
-      font-family: var(--display);
-      font-size: 26px;
-      line-height: 1.4;
-      max-width: 38ch;
-      margin: 0 auto;
+    .quote .attr .name {
+      display: block;
       color: var(--ink);
     }
-    .credibility p em {
+    .credibility {
+      margin: 16px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      font-family: var(--display);
       font-style: italic;
-      color: var(--accent);
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--ink);
+      max-width: 70ch;
+    }
+    .credibility em { color: var(--orange); }
+    .credibility .ornament {
+      color: var(--orange);
+      letter-spacing: 0.5em;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-style: normal;
     }
 
-    /* ───────────────────────── Approach (numbered I, II, III) ───────────────────────── */
-    .approach .articles {
+    /* ─────────────── THE OFFERING (free instrument) ─────────────── */
+    .offering-inner {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .article {
-      display: grid;
-      grid-template-columns: 220px 1fr 1fr;
-      gap: 60px;
-      padding: 56px 0;
-      border-top: 1px solid var(--rule);
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
       align-items: start;
     }
-    .article:last-child { border-bottom: 1px solid var(--rule); }
-    .article .roman {
-      font-family: var(--display);
-      font-size: 92px;
-      line-height: 0.9;
-      font-weight: 400;
-      color: var(--accent);
-      font-style: italic;
-    }
-    .article h3 {
-      font-size: 32px;
-      line-height: 1.1;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      max-width: 18ch;
-    }
-    .article .body {
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      max-width: 44ch;
-    }
-    .article .body .first-line {
-      font-variant: small-caps;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* ───────────────────────── Questionnaire ───────────────────────── */
-    .survey {
-      background: var(--paper-deep);
-    }
-    .survey-card {
-      max-width: 880px;
-      margin: 0 auto;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 64px clamp(28px, 5vw, 72px) 56px;
-      box-shadow: 0 1px 0 var(--rule-soft), 0 24px 60px -36px rgba(40, 24, 8, 0.25);
+    /* Instrument preview card — looks like a software "front panel" of the free
+       phrase-based instrument: dark UI, brand mark, instrument name, presets, format/size */
+    .instrument-preview {
+      background: linear-gradient(160deg, #2c241c 0%, #1a1510 100%);
+      border: 1px solid var(--ink);
+      padding: 32px 28px 28px;
+      aspect-ratio: 1 / 1.35;
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
       position: relative;
+      box-shadow: 0 8px 24px rgba(28,26,24,0.22);
     }
-    .survey-card::before, .survey-card::after {
-      content: "";
-      position: absolute;
-      left: 24px; right: 24px;
-      height: 1px;
-      background: var(--rule-soft);
+    .instrument-preview .instr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(250, 246, 236, 0.18);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 236, 0.55);
     }
-    .survey-card::before { top: 12px; }
-    .survey-card::after { bottom: 12px; }
-
-    .survey-card .form-head {
-      text-align: center;
-      margin-bottom: 44px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--rule);
+    .instrument-preview .instr-name {
+      margin: auto 0;
+      padding: 28px 0;
     }
-    .survey-card .form-head .eyebrow { justify-content: center; }
-    .survey-card .form-head h2 {
-      margin-top: 18px;
-      font-size: clamp(32px, 3.8vw, 46px);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
+    .instrument-preview .instr-name .prefix {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--orange-mid);
+      margin-bottom: 14px;
     }
-    .survey-card .form-head h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
-    .survey-card .form-head .intro {
+    .instrument-preview .instr-name h3 {
+      font-family: var(--display);
+      font-size: 50px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.014em;
+      line-height: 1.0;
+      color: var(--paper);
+      margin: 0 0 8px;
+    }
+    .instrument-preview .instr-name h3 em { color: var(--orange-mid); font-style: italic; }
+    .instrument-preview .instr-name .sub {
       font-family: var(--display);
       font-style: italic;
       font-size: 19px;
-      line-height: 1.5;
-      max-width: 56ch;
-      margin: 18px auto 0;
-      color: var(--ink-soft);
+      color: rgba(250, 246, 236, 0.72);
+      margin: 0;
     }
-
-    .q { margin-bottom: 36px; }
-    .q .num {
+    .instrument-preview .instr-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .instrument-preview .preset {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border: 1px solid rgba(250, 246, 236, 0.22);
+      color: rgba(250, 246, 236, 0.78);
+    }
+    .instrument-preview .preset.on {
+      background: var(--orange-mid);
+      border-color: var(--orange-mid);
+      color: var(--ink);
+    }
+    .instrument-preview .instr-foot {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(250, 246, 236, 0.18);
+      font-family: var(--mono);
+      font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
+      color: rgba(250, 246, 236, 0.62);
+    }
+    .instrument-preview .instr-foot strong { color: var(--paper); font-weight: 400; }
+
+    /* System-requirements callout block under the contents list */
+    .system-requirements {
+      margin: 26px 0 18px;
+      padding: 14px 18px;
+      background: var(--paper-deep);
+      border-left: 3px solid var(--orange-mid);
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .system-requirements .req-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange-mid);
+      margin-right: 12px;
+      font-weight: 700;
+    }
+    .system-requirements strong { color: var(--ink); font-weight: 600; }
+
+    /* "Hear a chord first" link under the form — gives the curious a path before downloading */
+    .hear-it-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 14px;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--orange-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--orange-mid);
+      padding-bottom: 2px;
+    }
+    .hear-it-link:hover { color: var(--orange); border-color: var(--orange); }
+    .hear-it-link .arrow {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 18px;
+      transform: translateY(-1px);
+    }
+    .offering-copy h2 {
+      font-family: var(--display);
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+    .offering-copy h2 em { font-style: italic; color: var(--orange); }
+    .offering-copy .desc {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 28px;
+    }
+    .contents {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 40px;
+      border-top: 1px solid var(--rule);
+    }
+    .contents li {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 18px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .contents .n {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--orange);
+    }
+    .contents .title {
+      font-family: var(--display);
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .contents .pages {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .offering-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .offering-form .field {
+      flex: 1;
+      min-width: 240px;
+    }
+    .offering-note {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-mute);
+      margin-top: 12px;
+      max-width: 50ch;
+    }
+
+    /* ─────────────── SURVEY ─────────────── */
+    .survey-card {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .survey-card .form-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .survey-card .form-head h2 {
+      font-family: var(--midcentury);   /* match the midcentury chapter headers on the other inner pages */
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.005em;
+      margin: 6px 0 6px;
+      color: var(--ink);
+    }
+    .survey-card .form-head h2 em { font-style: italic; color: var(--orange); }
+    .survey-card .form-head .intro {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 0 auto;
+    }
+
+    .q {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .q .num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 4px;
     }
     .q .prompt {
       font-family: var(--display);
-      font-size: 22px;
-      line-height: 1.3;
-      font-weight: 500;
-      margin-bottom: 16px;
+      font-size: 21px;
+      line-height: 1.15;
+      letter-spacing: -0.006em;
+      margin-bottom: 12px;
       color: var(--ink);
     }
-    .q .prompt em { font-style: italic; color: var(--ink-soft); font-weight: 400; }
-
-    .opts {
+    .q .prompt em { font-style: italic; color: var(--orange); }
+    .q .opts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 24px;
     }
     .opt {
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border: 1px solid var(--rule-soft);
+      gap: 12px;
+      padding: 7px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
       cursor: pointer;
       transition: border-color 160ms ease, background 160ms ease;
       font-family: var(--serif);
-      font-size: 15.5px;
-      color: var(--ink-soft);
+      font-size: 16px;
+      color: var(--ink);
     }
-    .opt:hover { border-color: var(--ink); color: var(--ink); }
+    .opt:hover { border-color: var(--orange); }
     .opt input { position: absolute; opacity: 0; pointer-events: none; }
     .opt .marker {
-      width: 18px; height: 18px;
-      border: 1px solid var(--ink-soft);
-      border-radius: 50%;
-      flex: 0 0 18px;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--ink-soft);
+      background: var(--paper);
+      flex-shrink: 0;
       position: relative;
     }
-    .opt input[type="checkbox"] ~ .marker { border-radius: 0; }
+    .opt input:checked ~ .marker {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
     .opt input:checked ~ .marker::after {
       content: "";
       position: absolute;
       inset: 3px;
-      background: var(--accent);
-      border-radius: inherit;
-    }
-    .opt input:checked ~ span {
-      color: var(--ink);
-    }
-    .opt:has(input:checked) {
-      border-color: var(--accent);
-      background: var(--accent-tint);
-      color: var(--ink);
+      background: var(--paper);
     }
 
     .field {
-      display: block;
       width: 100%;
-      padding: 14px 16px;
-      border: 1px solid var(--rule-soft);
-      background: transparent;
+      padding: 10px 14px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
       font-family: var(--serif);
-      font-size: 16px;
+      font-size: 15px;
       color: var(--ink);
-      transition: border-color 160ms ease, background 160ms ease;
+      transition: border-color 160ms ease;
     }
-    .field:focus { outline: none; border-color: var(--accent); background: rgba(255, 252, 244, 0.6); }
-    textarea.field { resize: vertical; min-height: 110px; font-family: var(--serif); }
-    label.label {
+    .field:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+    textarea.field {
+      min-height: 64px;
+      resize: vertical;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .label {
+      display: block;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 8px;
+      color: var(--ink-mute);
+      margin-bottom: 5px;
     }
-    label.label .req { color: var(--ink-mute); font-style: italic; text-transform: none; letter-spacing: 0.04em; margin-left: 6px; }
-
+    .label .req {
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-mute);
+    }
     .survey-foot {
-      margin-top: 28px;
-      padding-top: 28px;
-      border-top: 1px solid var(--rule);
+      margin-top: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 24px;
       flex-wrap: wrap;
     }
-    .survey-foot .privacy {
-      font-family: var(--serif);
-      font-size: 13.5px;
-      font-style: italic;
-      color: var(--ink-mute);
-      max-width: 38ch;
-    }
-
-    /* ───────────────────────── Lead magnet (the pamphlet) ───────────────────────── */
-    .pamphlet {
-      background: var(--paper);
-    }
-    .pamphlet-inner {
-      display: grid;
-      grid-template-columns: minmax(260px, 360px) 1fr;
-      gap: 80px;
-      align-items: center;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    .pamphlet-cover {
-      aspect-ratio: 5 / 7;
-      background: linear-gradient(180deg, #f7efe0 0%, #e9dbbe 100%);
-      border: 1px solid var(--rule);
-      padding: 36px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      box-shadow:
-        2px 2px 0 var(--paper-deep),
-        4px 4px 0 var(--rule-soft),
-        0 30px 60px -30px rgba(40, 24, 8, 0.35);
-      transform: rotate(-1.2deg);
-      transition: transform 320ms ease;
-    }
-    .pamphlet-cover:hover { transform: rotate(-0.3deg) translateY(-4px); }
-    .pamphlet-cover::before {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border: 1px solid var(--rule-soft);
-      pointer-events: none;
-    }
-    .pamphlet-cover .top {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-    .pamphlet-cover .ornament {
-      text-align: center;
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 22px;
-      color: var(--accent);
-      letter-spacing: 0.4em;
-      position: relative;
-      z-index: 1;
-    }
-    .pamphlet-cover .title {
-      font-family: var(--display);
-      font-size: clamp(28px, 3.4vw, 38px);
-      line-height: 1.0;
-      font-weight: 500;
-      text-align: center;
-      color: var(--ink);
-      position: relative;
-      z-index: 1;
-      letter-spacing: -0.005em;
-    }
-    .pamphlet-cover .title em { font-style: italic; color: var(--accent); font-weight: 400; }
-    .pamphlet-cover .sub {
+    .privacy {
       font-family: var(--display);
       font-style: italic;
       font-size: 16px;
-      text-align: center;
-      color: var(--ink-soft);
-      margin-top: 12px;
-      position: relative;
-      z-index: 1;
-    }
-    .pamphlet-cover .imprint {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
       color: var(--ink-mute);
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-    .pamphlet-cover .imprint em {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: none;
-      color: var(--ink-soft);
-      display: block;
-      margin-top: 4px;
-    }
-
-    .pamphlet-copy h2 {
-      font-size: clamp(34px, 4.2vw, 54px);
-      line-height: 1.04;
-      letter-spacing: -0.012em;
-      max-width: 18ch;
-    }
-    .pamphlet-copy h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
-    .pamphlet-copy .desc {
-      margin-top: 22px;
-      font-family: var(--serif);
-      font-size: 17.5px;
-      line-height: 1.65;
-      color: var(--ink-soft);
       max-width: 50ch;
-    }
-    .pamphlet-copy .contents {
-      list-style: none;
-      padding: 22px 0 0;
-      margin: 22px 0 0;
-      border-top: 1px solid var(--rule);
-      max-width: 460px;
-    }
-    .pamphlet-copy .contents li {
-      display: grid;
-      grid-template-columns: 36px 1fr auto;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--rule-soft);
-      font-family: var(--serif);
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      align-items: baseline;
-    }
-    .pamphlet-copy .contents li .n {
-      font-family: var(--display);
-      font-style: italic;
-      color: var(--accent);
-      font-size: 18px;
-    }
-    .pamphlet-copy .contents li .title {
-      font-family: var(--display);
-      font-size: 18px;
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .pamphlet-copy .contents li .pages {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
+      margin: 0;
     }
 
-    .pamphlet-form {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      max-width: 540px;
-    }
-    .pamphlet-form .field { background: var(--paper-deep); border-color: var(--rule); }
-    @media (max-width: 720px) {
-      .pamphlet-form { grid-template-columns: 1fr; }
-    }
-
-    /* ───────────────────────── Correspondence ───────────────────────── */
-    .correspondence {
-      background: var(--paper-deep);
-    }
+    /* ─────────────── CORRESPONDENCE ─────────────── */
     .corr-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 80px;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
       align-items: start;
     }
     .corr-letter {
       font-family: var(--display);
-      font-size: 22px;
-      line-height: 1.5;
+      font-size: 19px;
+      line-height: 1.55;
       color: var(--ink);
     }
     .corr-letter .salutation {
-      font-style: italic;
-      color: var(--accent);
       display: block;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 26px;
+      color: var(--orange);
       margin-bottom: 18px;
     }
     .corr-letter .signoff {
       margin-top: 28px;
       font-style: italic;
+      font-size: 17px;
       color: var(--ink-soft);
     }
     .corr-letter .signature {
-      margin-top: 12px;
+      margin-top: 8px;
       font-family: var(--display);
-      font-style: italic;
       font-size: 26px;
       color: var(--ink);
+      letter-spacing: -0.005em;
     }
     .corr-letter .signature small {
       display: block;
       font-family: var(--mono);
-      font-size: 11px;
-      font-style: normal;
-      letter-spacing: 0.2em;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--ink-mute);
       margin-top: 6px;
     }
-
     .intake {
-      background: var(--paper);
+      background: var(--paper-deep);
+      padding: 40px;
       border: 1px solid var(--rule);
-      padding: 48px clamp(24px, 4vw, 48px);
     }
     .intake h3 {
-      font-size: 28px;
-      line-height: 1.15;
-      margin-bottom: 6px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      line-height: 1.05;
+      margin: 0 0 8px;
+      color: var(--ink);
     }
-    .intake h3 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .intake h3 em { font-style: italic; color: var(--orange); }
     .intake .commit {
       font-family: var(--mono);
       font-size: 10.5px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--ink-mute);
       margin-bottom: 24px;
     }
-    .intake-fields { display: grid; gap: 18px; }
-    .intake-fields .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 720px) {
-      .intake-fields .row-2 { grid-template-columns: 1fr; }
-    }
-    .intake .submit-row {
-      margin-top: 24px;
+    .intake-fields {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .intake-fields .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .submit-row {
+      display: flex;
       justify-content: space-between;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
-    .intake .response-note {
+    .response-note {
       font-family: var(--display);
       font-style: italic;
-      font-size: 15px;
-      color: var(--ink-soft);
-      max-width: 32ch;
+      font-size: 14.5px;
+      color: var(--ink-mute);
+      max-width: 36ch;
+      margin: 0;
     }
 
-    /* ───────────────────────── Colophon / footer ───────────────────────── */
-    footer {
+    /* ─────────────── COLOPHON / FOOTER ─────────────── */
+    .colophon-page {
+      max-width: var(--page-w);
+      margin: 32px auto;
+      padding: 56px 64px;
       background: var(--ink);
       color: var(--paper);
-      position: relative;
-      z-index: 2;
     }
-    .colophon {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 72px 40px 40px;
+    .colophon-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 60px;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
     }
-    .colophon .word {
+    .colophon-grid .word {
       font-family: var(--display);
       font-size: 32px;
-      letter-spacing: 0.3em;
       font-weight: 500;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--paper);
+      letter-spacing: -0.008em;
+      margin-bottom: 14px;
     }
-    .colophon .blurb {
-      margin-top: 18px;
+    /* Colophon wordmark — scaled-down mirror of the cover masthead. Cream wordmark
+       (for the dark colophon) overlaid on the same 5 saturated-orange tiles with
+       staggered heights and gentle random tilts. */
+    .colophon-logo {
+      position: relative;
+      width: 188px;
+      height: 88px;
+      margin-bottom: 18px;
+    }
+    .colophon-logo .tiles { position: absolute; inset: 0; z-index: 0; }
+    .colophon-logo .tile {
+      position: absolute;
+      width: 38px;
+      opacity: 0.95;
+      transform-origin: bottom center;
+    }
+    .colophon-logo .ct1 { left: 0;    height: 62px; bottom: 9px;  background: #d96820; transform: rotate(-1.8deg); }
+    .colophon-logo .ct2 { left: 36px;  height: 82px; bottom: 2px;  background: #ec7a22; transform: rotate(1.2deg);  }
+    .colophon-logo .ct3 { left: 72px;  height: 64px; bottom: 12px; background: #ff9132; transform: rotate(-2.4deg); }
+    .colophon-logo .ct4 { left: 108px; height: 78px; bottom: 0;    background: #e26818; transform: rotate(0.8deg);  }
+    .colophon-logo .ct5 { left: 144px; height: 64px; bottom: 8px;  background: #f48a28; transform: rotate(-1.6deg); }
+    .colophon-logo .wordmark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      z-index: 1;
+      font-family: var(--vintage);
+      font-size: 36px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.022em;
+      color: var(--paper);
+      text-align: center;
+      text-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.40),
+        1px 0 0 rgba(0, 0, 0, 0.15);
+    }
+    .colophon-grid .blurb {
       font-family: var(--display);
       font-style: italic;
       font-size: 18px;
       line-height: 1.5;
-      color: var(--rule-soft);
+      color: rgba(250,246,236,0.75);
+      margin: 0;
       max-width: 36ch;
     }
-    .colophon h5 {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent-tint);
-      margin: 0 0 16px;
-    }
-    .colophon ul { list-style: none; padding: 0; margin: 0; }
-    .colophon li { margin-bottom: 10px; font-size: 15px; }
-    .colophon a { color: var(--rule-soft); text-decoration: none; }
-    .colophon a:hover { color: var(--paper); }
-
-    .footer-bar {
-      border-top: 1px solid #2a241c;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 22px 40px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+    .colophon-grid h5 {
       font-family: var(--mono);
       font-size: 10.5px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--rule);
+      color: rgba(250,246,236,0.6);
+      margin: 0 0 16px;
+    }
+    .colophon-grid ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-family: var(--display);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .colophon-grid a {
+      color: var(--paper);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(250,246,236,0.2);
+      padding-bottom: 1px;
+    }
+    .colophon-grid a:hover { color: var(--orange-soft); border-color: var(--orange-soft); }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 24px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250,246,236,0.5);
     }
 
-    /* ───────────────────────── Responsive ───────────────────────── */
-    @media (max-width: 1024px) {
-      .section-head { grid-template-columns: 1fr; gap: 24px; }
-      .section-head .marker { padding-top: 12px; }
-      .hero-body { grid-template-columns: 1fr; gap: 28px; }
-      .article { grid-template-columns: 80px 1fr; gap: 32px; }
-      .article .body { grid-column: 2 / -1; max-width: none; }
-      .article .roman { font-size: 64px; }
-      .pamphlet-inner { grid-template-columns: 1fr; gap: 56px; }
-      .pamphlet-cover { max-width: 320px; margin: 0 auto; }
-      .corr-grid { grid-template-columns: 1fr; gap: 48px; }
-      .quotes { grid-template-columns: 1fr !important; }
-      .quote { border-right: 0; border-bottom: 1px solid var(--rule); }
-      .quote:last-child { border-bottom: 0; }
-      .colophon { grid-template-columns: 1fr 1fr; }
+    /* ─────────────── RESPONSIVE ─────────────── */
+    @media (max-width: 1100px) {
+      .articles, .quotes-grid, .corr-grid, .offering-inner { grid-template-columns: 1fr; gap: 36px; }
+      .colophon-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 640px) {
-      .masthead-inner { grid-template-columns: 1fr; text-align: center; gap: 8px; }
-      .masthead .imprint, .masthead .edition { text-align: center; }
-      .sub-rule { flex-direction: column; gap: 6px; padding: 12px 24px; text-align: center; }
-      .wrap { padding: 0 24px; }
-      .masthead-inner { padding: 18px 24px; }
-      .strip-inner { padding: 22px 24px; flex-direction: column; align-items: flex-start; }
-      .colophon { grid-template-columns: 1fr; padding: 56px 24px 32px; gap: 40px; }
-      .footer-bar { padding: 18px 24px 32px; flex-direction: column; gap: 8px; text-align: center; }
-      .section { padding: 72px 0; }
-      .hero { padding: 56px 0 48px; }
+    @media (max-width: 720px) {
+      .page.cover { min-height: auto; }
+      .cover-body { min-height: auto; }
+      .vintage-art { height: auto; margin-top: 240px; }
+      .vintage-column { position: relative; left: 24px; width: 110px; height: 380px; }
+      .vintage-band { height: 80px; top: auto; margin-top: 12px; }
+      .vintage-focal { right: 24px; width: 130px; height: 130px; top: auto; margin-top: 12px; }
+      .vintage-headline-tucked { position: static; width: auto; padding: 24px; text-align: left; font-size: 38px; }
+      .vintage-bottom-condensed { position: static; width: auto; padding: 0 24px 32px; text-align: left; }
+      .vintage-cta-small { align-items: flex-start; }
+      .vintage-toc { display: none; }
+      .vintage-mast { right: 24px; top: 32px; }
+      .vintage-logo { font-size: 38px; }
+      .vintage-tiles { transform: scale(0.65); transform-origin: top right; }
+      .roman-stat-line { margin: 18px 24px 0; flex-direction: column; gap: 8px; align-items: flex-start; }
+      .page.inner { padding: 32px 24px 64px; }
+      .colophon-page { padding: 36px 24px; }
+      .colophon-grid { grid-template-columns: 1fr; gap: 28px; }
+      .q .opts { grid-template-columns: 1fr; }
+    }
+
+    /* ─────────────── Page 01 (photo-cover) mobile reflow ───────────────
+       Desktop pins every element absolutely over a full-bleed artwork.
+       On phones we collapse to a natural-height stacked column: artwork
+       hero on top, then content in source order, with the Trustpilot
+       badge pulled to the very bottom via flex order. All rules scoped
+       to .page.page-photo so the page-06 cover's mobile rules above are
+       untouched. */
+    @media (max-width: 720px) {
+      .page.page-photo { height: auto; min-height: 0; }
+      .page.page-photo .photo-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: clamp(220px, 62vw, 360px);
+        object-fit: cover;
+        object-position: left center;
+      }
+      .page.page-photo > .cover-body {
+        min-height: 0;
+        height: auto;
+        padding: 0 20px 32px;
+        gap: 28px;
+      }
+      .page.page-photo .roman-stat-line {
+        position: relative;
+        margin: 20px 0 0;
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      .page.page-photo .vintage-toc { display: none; }
+      .page.page-photo .vintage-mast {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-width: 340px;
+        margin: 8px auto 0;
+      }
+      .page.page-photo .vintage-tile-stack { height: 168px; }
+      .page.page-photo .vintage-tiles {
+        transform: none;          /* drop page-06's scale hack on the photo-cover */
+        z-index: 0;
+      }
+      .page.page-photo .vintage-logo {
+        font-size: clamp(44px, 12vw, 64px);
+        z-index: 3;               /* explicit, always above the orange tiles */
+      }
+      .page.page-photo .vintage-art {
+        position: relative;
+        inset: auto;
+        margin: 0;
+      }
+      .page.page-photo .vintage-headline-tucked {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        width: 100%;
+        font-size: clamp(34px, 9vw, 48px);
+        text-align: left;
+      }
+      .page.page-photo .vintage-bottom-condensed {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin-top: 18px;
+        text-align: left;
+      }
+      .page.page-photo .vintage-sub-small { font-size: 16px; line-height: 1.45; }
+      .page.page-photo .vintage-cta-small {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .page.page-photo .vintage-cta-small .btn {
+        font-size: 11px;
+        padding: 14px 18px;
+        min-height: 44px;
+        letter-spacing: 0.16em;
+      }
+      /* Testimonials become a vertical flex column; the Trustpilot badge
+         is pulled to the bottom regardless of DOM order via flex `order`.
+         display: contents on .tm-center-col unwraps it so trustpilot
+         participates directly in the cover-testimonials flex container. */
+      .page.page-photo .cover-testimonials {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 8px;
+      }
+      .page.page-photo .tm-center-col { display: contents; }
+      .page.page-photo .tm,
+      .page.page-photo .tm-left,
+      .page.page-photo .tm-top,
+      .page.page-photo .tm-right {
+        max-width: 100%;
+        text-align: left;
+        justify-self: stretch;
+      }
+      .page.page-photo .tm .mark { text-align: left; }
+      .page.page-photo .trustpilot {
+        order: 99;                /* always the last child of cover-testimonials */
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ───────────────────────── Masthead ───────────────────────── -->
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="imprint">Est. 2008 · Hilversum</div>
-      <div class="wordmark">SONOKINETIC<span class="ornament">·</span>ATELIER</div>
-      <div class="edition">Edition for Educators · Pilot Nº 01</div>
-    </div>
-    <div class="sub-rule">
-      <span class="lhs">An atelier of phrase-based instruments</span>
-      <span class="rhs">A research conversation with composition faculty&nbsp;&nbsp;<em>— now open</em></span>
-    </div>
-  </header>
+  <!-- Global SVG filters — painterly edges referenced from CSS by URL -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Same smooth painted-edge filter used on the column / band / focal, for the CTA buttons -->
+      <filter id="paint-edge-btn" x="-4%" y="-12%" width="108%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="17" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5"/>
+      </filter>
+    </defs>
+  </svg>
 
-  <!-- ───────────────────────── Hero ───────────────────────── -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-head">
-          <span class="eyebrow">Chapter One · The Premise</span>
-          <h1>Teach composition <em>without</em> teaching theory first.</h1>
+  <!-- ═══════════════════════ 01 · COVER ═══════════════════════ -->
+  <article class="page page-photo" id="photo-cover">
+
+    <!-- Background artwork for page 06 — original piece by the author.
+         Stretched to fill the page exactly via object-fit: fill so no edges crop.
+         All cover-style elements below (.cover-body) are superimposed on top. -->
+    <img class="photo-art" src="page06-artwork.jpg" alt="" aria-hidden="true">
+
+    <div class="cover-body">
+
+      <!-- Roman numeral stat line at very top -->
+      <div class="roman-stat-line">
+        <span class="num">XVIII<em>.</em></span>
+        <span class="lbl">Eighteen years of phrase-based instruments, recorded with <em>real orchestras</em> in <em>real halls</em>.</span>
+      </div>
+
+      <!-- TOC top-left -->
+      <nav class="vintage-toc" aria-label="In this issue">
+        <a href="#pedagogy"><span class="num">I.</span><span>Pedagogy</span></a>
+        <a href="#offering"><span class="num">II.</span><span>The Offering</span></a>
+        <a href="#survey"><span class="num">III.</span><span>Survey</span></a>
+        <a href="#correspondence"><span class="num">IV.</span><span>Correspondence</span></a>
+      </nav>
+
+      <!-- Masthead -->
+      <header class="vintage-mast">
+        <div class="vintage-tile-stack">
+          <div class="vintage-tiles" aria-hidden="true">
+            <span class="tile t1"></span>
+            <span class="tile t2"></span>
+            <span class="tile t3"></span>
+            <span class="tile t4"></span>
+            <span class="tile t5"></span>
+          </div>
+          <h2 class="vintage-logo">sonokinetic</h2>
         </div>
-        <div class="hero-body">
-          <p class="lede">
-            Phrase-based composition lets your students make real, expressive music from the first week of term — so creativity can come before notation, and theory can follow the work that already moves them.
+        <div class="vintage-mast-meta">
+          The Periodical For Educators<br>
+          Spring 2026 · Nº 01
+        </div>
+      </header>
+
+      <!-- Cover art — no column, no band, no focal. Just headline + CTAs. -->
+      <div class="vintage-art">
+        <h1 class="vintage-headline-tucked">
+          Giving you the tools to<br><em>Inspire</em><span class="period-blk">.</span>
+        </h1>
+
+        <div class="vintage-bottom-condensed">
+          <p class="vintage-sub-small">
+            A free phrase-based instrument, prepared for your classroom. Students make real, expressive music — from the first lesson.
           </p>
-          <div class="meta">
-            <span class="from">From the Atelier</span>
-            <p>For eighteen years, Sonokinetic has built phrase-based instruments used by composers for film, television, and games. We are quietly shaping a set of classroom tools around the same idea — and we want your input as we do.</p>
+          <div class="vintage-cta-small">
+            <a class="btn" href="#offering">Download the free instrument <span class="arrow">→</span></a>
+            <a class="btn ghost" href="#pedagogy">Read the approach <span class="arrow">→</span></a>
           </div>
         </div>
-        <div class="cta-row">
-          <a class="btn" href="#pamphlet">
-            Receive the Starter Kit <span class="arrow">→</span>
-          </a>
-          <a class="btn ghost" href="#conversation">
-            Start a Conversation <span class="arrow">→</span>
-          </a>
-          <a class="link" href="#approach">Read the approach first</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── Persistent strip ───────────────────────── -->
-  <div class="strip" id="capture">
-    <div class="strip-inner">
-      <div class="strip-msg">
-        <span class="label">A note to the reader</span>
-        No products are sold on this page. We are listening first — and gathering the educators whose classrooms will shape what we build.
-      </div>
-      <div class="btn-pair">
-        <a class="btn primary" href="#pamphlet">The Starter Kit <span class="arrow">→</span></a>
-        <a class="btn" href="#survey">The Survey <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ───────────────────────── Trust & testimonials ───────────────────────── -->
-  <section class="section trust">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="marker">II — From the field</div>
-        <div>
-          <h2>The work has been <em>in the hands</em> of working composers for nearly two decades.</h2>
-          <p class="standfirst">Selections from the readership and the studios that have lived with these instruments. Names withheld where requested; light edits for length only.</p>
-        </div>
       </div>
 
-      <div class="quotes">
-        <figure class="quote">
+      <!-- Bottom testimonials block -->
+      <div class="cover-testimonials">
+        <figure class="tm tm-left">
           <span class="mark">“</span>
-          <blockquote>It is the rare library that makes me write differently than I would have written without it — and writes alongside me rather than at me.</blockquote>
-          <figcaption class="attr">
-            <span class="name">A composer for television</span>
-            Los Angeles · in conversation
-          </figcaption>
-        </figure>
-
-        <figure class="quote">
-          <span class="mark">“</span>
-          <blockquote>The interface is so transparent that within an hour my students were shaping phrases as though the orchestra were in the next room.</blockquote>
+          <blockquote>Within an hour my students were shaping phrases as though the orchestra were in the next room.</blockquote>
           <figcaption class="attr">
             <span class="name">A film-scoring instructor</span>
             Conservatory, Northern Europe
           </figcaption>
         </figure>
 
-        <figure class="quote">
+        <div class="tm-center-col">
+          <figure class="tm tm-top">
+            <span class="mark">“</span>
+            <blockquote>It is the rare library that makes me write <em>differently</em> than I would have written without it — writes alongside me rather than at me.</blockquote>
+            <figcaption class="attr">
+              <span class="name">A composer for television</span>
+              Los Angeles · in conversation
+            </figcaption>
+          </figure>
+
+          <div class="trustpilot" role="img" aria-label="4.9 out of 5 on Trustpilot, based on 53 reviews">
+            <div class="tp-mark">
+              <span class="tp-stars" aria-hidden="true">
+                <span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span>
+              </span>
+              <span class="tp-word">Trustpilot</span>
+            </div>
+            <div class="tp-rating">
+              Excellent
+              <strong>4.9 / 5</strong>
+              <span class="tp-reviews">53 verified reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="tm tm-right">
           <span class="mark">“</span>
-          <blockquote>I have used many sample libraries; this is the only one I describe as inspiring. It teaches you the music as you teach it the part.</blockquote>
+          <blockquote>The only library I describe as <em>inspiring</em>. It teaches you the music as you teach it the part.</blockquote>
           <figcaption class="attr">
             <span class="name">A working orchestrator</span>
             Verified review, fifth year of use
@@ -1086,284 +2120,370 @@
         </figure>
       </div>
 
-      <div class="credibility">
-        <div class="ornament">· · ·</div>
-        <p>For <em>eighteen years</em>, Sonokinetic has built phrase-based instruments used by composers for film, television, and games — recorded with real orchestras in scoring halls.</p>
-      </div>
     </div>
-  </section>
+  </article>
 
-  <!-- ───────────────────────── The Approach ───────────────────────── -->
-  <section class="section approach" id="approach">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="marker">III — The approach</div>
-        <div>
-          <h2>What <em>phrase-based composition</em> is, and why it teaches.</h2>
-          <p class="standfirst">A short essay on a method we have spent eighteen years refining for the studio — and which, we have come to suspect, belongs in the classroom even more than in the score.</p>
+  <!-- ═══════════════════════ 02 · PEDAGOGY ═══════════════════════ -->
+  <article class="page inner pedagogy" id="pedagogy">
+    <header class="folio">
+      <span class="pg">Page <em>02</em></span>
+      <span class="section-title">Pedagogy — The Approach</span>
+      <span class="ed"><em>Spring 2026</em></span>
+    </header>
+
+    <span class="page-eyebrow">Chapter One · The Premise</span>
+    <h2 class="page-title">What <em>phrase-based composition</em> is, and why it teaches.</h2>
+    <p class="standfirst">
+      A short essay on a method we have spent eighteen years refining for the studio — and which, we have come to suspect, belongs in the classroom even more than in the score.
+    </p>
+
+    <!-- Full-width video block — page-wide, 16:9 still with a play overlay -->
+    <figure class="video-block">
+      <a class="video-frame" href="#" aria-label="Play: A demonstration from the atelier">
+        <span class="watch-label">Watch the demonstration</span>
+        <span class="play-btn" aria-hidden="true"></span>
+        <span class="caption-corner">Recorded at the atelier · Hilversum</span>
+        <span class="duration">04:12</span>
+      </a>
+      <figcaption class="video-caption">
+        <span class="title">A four-minute walkthrough by Bert Robinson, Sonokinetic's lead instrument designer — <em>phrase-based composition</em> from a student's first chord to a finished phrase.</span>
+        <span class="meta">Film · Nº 01 of the pilot</span>
+      </figcaption>
+    </figure>
+
+    <div class="articles">
+      <article class="article">
+        <div class="roman">I</div>
+        <h3>Students create first, analyse later.</h3>
+        <div class="body">
+          <p><span class="first-line">Phrase-based composition</span> produces real musical results from simple input — students hear success in the first lesson, which keeps them present long enough to learn the theory underneath the sound. The audible reward arrives early; the analytic patience follows.</p>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="roman">II</div>
+        <h3>A low threshold, an open ceiling.</h3>
+        <div class="body">
+          <p><span class="first-line">Students shape musical ideas</span> with chords and phrases, without needing keyboard fluency or notation reading to participate. The early weeks of a course recover their natural musical instincts; non-majors and majors meet on the same page.</p>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="roman">III</div>
+        <h3>A bridge to deeper craft.</h3>
+        <div class="body">
+          <p><span class="first-line">What the student writes</span> is genuine composition — editable, ownable, and a natural on-ramp to more rigorous study of harmony, voicing, orchestration, and form. The method does not replace the canon. It walks the student to its door.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Credibility statement (testimonials moved up to the cover) -->
+    <p class="credibility">
+      <span class="ornament">· · ·</span><br>
+      For <em>eighteen years</em>, Sonokinetic has built phrase-based instruments used by composers for film, television, and games — recorded with real orchestras in scoring halls.
+    </p>
+  </article>
+
+  <!-- ═══════════════════════ 03 · THE OFFERING ═══════════════════════ -->
+  <!-- v3 pivot: the lead magnet is now a free phrase-based INSTRUMENT, not a PDF.
+       The page presents the instrument itself, system requirements, an audio-first
+       option for the curious, and a download capture. A short companion PDF ships
+       alongside the instrument. -->
+  <article class="page inner" id="offering">
+    <header class="folio">
+      <span class="pg">Page <em>03</em></span>
+      <span class="section-title">The Offering — The Free Instrument</span>
+      <span class="ed"><em>Spring 2026</em></span>
+    </header>
+
+    <span class="page-eyebrow">Chapter Two · The Offering</span>
+    <h2 class="page-title">A free phrase-based instrument for <em>your classroom</em>.</h2>
+    <p class="standfirst">
+      Not a sample pack, not a product trial. A slimmed, classroom-ready instrument — given on purpose, so your students can hear and play phrase-based composition from their very first chord.
+    </p>
+
+    <div class="offering-inner">
+
+      <!-- Instrument "front panel" preview card -->
+      <div class="instrument-preview" aria-hidden="true">
+        <div class="instr-top">
+          <span>Sonokinetic · Atelier</span>
+          <span>Free Edition · v1.0</span>
+        </div>
+        <div class="instr-name">
+          <span class="prefix">Free Instrument Nº 01</span>
+          <h3><em>Phrase</em>, Played</h3>
+          <p class="sub">A Classroom Instrument</p>
+        </div>
+        <div class="instr-presets">
+          <span class="preset on">First Steps</span>
+          <span class="preset">Full Strings</span>
+          <span class="preset">Gentle Woodwinds</span>
+          <span class="preset">Ensemble</span>
+        </div>
+        <div class="instr-foot">
+          <span>Free Kontakt Player</span>
+          <span><strong>≈ 3.2 GB</strong></span>
         </div>
       </div>
 
-      <div class="articles">
-        <article class="article">
-          <div class="roman">I</div>
-          <h3>Students create first, analyse later.</h3>
-          <div class="body">
-            <p><span class="first-line">Phrase-based composition</span> produces real musical results from simple input — students hear success in the first lesson, which keeps them present long enough to learn the theory underneath the sound. The audible reward arrives early; the analytic patience follows.</p>
-          </div>
-        </article>
+      <!-- Copy on the right -->
+      <div class="offering-copy">
+        <h2><em>Phrase</em>, played — built for the classroom.</h2>
+        <p class="desc">
+          A slimmed, classroom-ready phrase-based instrument, curated from the Sonokinetic catalogue. Chord in, musical phrase out — the central Sonokinetic idea, freely given so your students can experience phrase-based composition from their first lesson, without a paywall and without prior keyboard fluency.
+        </p>
 
-        <article class="article">
-          <div class="roman">II</div>
-          <h3>A low threshold, an open ceiling.</h3>
-          <div class="body">
-            <p><span class="first-line">Students shape musical ideas</span> with chords and phrases, without needing keyboard fluency or notation reading to participate. The early weeks of a course recover their natural musical instincts; non-majors and majors meet on the same page.</p>
-          </div>
-        </article>
+        <ol class="contents">
+          <li><span class="n">I</span><span class="title">The phrase engine — chord in, phrase out</span><span class="pages">Core</span></li>
+          <li><span class="n">II</span><span class="title">Three curated presets, named for the classroom</span><span class="pages">Sensible</span></li>
+          <li><span class="n">III</span><span class="title">Runs on the free Kontakt Player</span><span class="pages">No paid license</span></li>
+          <li><span class="n">IV</span><span class="title">A short companion PDF: <em>Getting started in class</em></span><span class="pages">Included</span></li>
+        </ol>
 
-        <article class="article">
-          <div class="roman">III</div>
-          <h3>A bridge to deeper craft.</h3>
-          <div class="body">
-            <p><span class="first-line">What the student writes</span> is genuine composition — editable, ownable, and a natural on-ramp to more rigorous study of harmony, voicing, orchestration, and form. The method does not replace the canon. It walks the student to its door.</p>
-          </div>
-        </article>
+        <p class="system-requirements">
+          <span class="req-label">Requires</span>
+          Native Instruments <strong>free Kontakt Player</strong> · Mac or Windows · approximately <strong>3.2 GB</strong> download. We walk you through installation in plain language — no prior VST experience assumed.
+        </p>
+
+        <form class="offering-form" id="instrumentForm" novalidate>
+          <input type="email" name="email" class="field" placeholder="Your institutional email" aria-label="email" required>
+          <button type="submit" class="btn">Download the instrument <span class="arrow">→</span></button>
+        </form>
+        <p class="offering-note">
+          One email to your inbox: the download link, a plain-language install guide, and the classroom companion PDF. No commitments — yours to use, adapt, and teach with.
+        </p>
+
+        <a href="#approach" class="hear-it-link">
+          Hear a chord first <span class="arrow">→</span>
+        </a>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- ───────────────────────── Questionnaire ───────────────────────── -->
-  <section class="section survey" id="survey">
-    <div class="wrap">
-      <div class="survey-card">
-        <div class="form-head">
-          <span class="eyebrow centered">IV — A survey of the readership</span>
-          <h2>Tell us how you would <em>use</em> a tool like this.</h2>
-          <p class="intro">Two minutes. Five questions. There are no wrong answers — only the answers we have not heard yet. What you say here directly shapes what we build.</p>
+  <!-- ═══════════════════════ 04 · SURVEY ═══════════════════════ -->
+  <article class="page inner" id="survey">
+    <header class="folio">
+      <span class="pg">Page <em>04</em></span>
+      <span class="section-title">A Survey of the Readership</span>
+      <span class="ed"><em>Spring 2026</em></span>
+    </header>
+
+    <div class="survey-card">
+      <div class="form-head">
+        <span class="page-eyebrow" style="justify-content: center;">Chapter Three · The Survey</span>
+        <h2>Help us <em>shape</em> what comes next.</h2>
+        <p class="intro">Two minutes. Five questions. Optional, after you've downloaded the instrument — your input here directly shapes the next tool we build for the classroom.</p>
+      </div>
+
+      <form id="surveyForm" novalidate>
+        <div class="q">
+          <div class="num">Question 01</div>
+          <div class="prompt">In what setting do you teach?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q1" value="university"><span class="marker"></span><span>University or conservatory</span></label>
+            <label class="opt"><input type="radio" name="q1" value="secondary"><span class="marker"></span><span>Secondary school</span></label>
+            <label class="opt"><input type="radio" name="q1" value="private"><span class="marker"></span><span>Private instruction</span></label>
+            <label class="opt"><input type="radio" name="q1" value="other"><span class="marker"></span><span>Something else</span></label>
+          </div>
         </div>
 
-        <form id="surveyForm" novalidate>
+        <div class="q">
+          <div class="num">Question 02</div>
+          <div class="prompt">What is the largest barrier your students face <em>when they begin to compose</em>?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q2" value="theory"><span class="marker"></span><span>Music theory</span></label>
+            <label class="opt"><input type="radio" name="q2" value="notation"><span class="marker"></span><span>Notation reading</span></label>
+            <label class="opt"><input type="radio" name="q2" value="keyboard"><span class="marker"></span><span>Keyboard or instrument skills</span></label>
+            <label class="opt"><input type="radio" name="q2" value="software"><span class="marker"></span><span>Software complexity</span></label>
+            <label class="opt"><input type="radio" name="q2" value="confidence"><span class="marker"></span><span>Confidence</span></label>
+            <label class="opt"><input type="radio" name="q2" value="time"><span class="marker"></span><span>Time</span></label>
+          </div>
+        </div>
 
-          <div class="q">
-            <div class="num">Question 01</div>
-            <div class="prompt">In what setting do you teach?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q1" value="university"><span class="marker"></span><span>University or conservatory</span></label>
-              <label class="opt"><input type="radio" name="q1" value="secondary"><span class="marker"></span><span>Secondary school</span></label>
-              <label class="opt"><input type="radio" name="q1" value="private"><span class="marker"></span><span>Private instruction</span></label>
-              <label class="opt"><input type="radio" name="q1" value="other"><span class="marker"></span><span>Something else</span></label>
+        <div class="q">
+          <div class="num">Question 03</div>
+          <div class="prompt">How would you most want to use phrase-based tools with your students?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q3" value="demo"><span class="marker"></span><span>In-class demonstration</span></label>
+            <label class="opt"><input type="radio" name="q3" value="assign"><span class="marker"></span><span>Student assignments and projects</span></label>
+            <label class="opt"><input type="radio" name="q3" value="lab"><span class="marker"></span><span>Individual exploration or lab use</span></label>
+            <label class="opt"><input type="radio" name="q3" value="lecture"><span class="marker"></span><span>Lecture or curriculum content</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="num">Question 04 · select any that apply</div>
+          <div class="prompt">What would make a teaching toolkit <em>genuinely useful</em> to you?</div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="q4" value="lessons"><span class="marker"></span><span>Ready-made lesson plans</span></label>
+            <label class="opt"><input type="checkbox" name="q4" value="student"><span class="marker"></span><span>A simplified student version</span></label>
+            <label class="opt"><input type="checkbox" name="q4" value="video"><span class="marker"></span><span>Video tutorials</span></label>
+            <label class="opt"><input type="checkbox" name="q4" value="rubrics"><span class="marker"></span><span>Assessment rubrics</span></label>
+            <label class="opt"><input type="checkbox" name="q4" value="projects"><span class="marker"></span><span>Sample student projects</span></label>
+            <label class="opt"><input type="checkbox" name="q4" value="tool"><span class="marker"></span><span>Nothing extra — just the tool itself</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="num">Question 05 · optional</div>
+          <div class="prompt">Anything else you would want in a Sonokinetic classroom toolkit?</div>
+          <textarea name="q5" class="field" placeholder="A line, a paragraph, an aside — whichever feels right."></textarea>
+        </div>
+
+        <div class="q">
+          <label class="label" for="email">Your email <span class="req">— optional, so we can let you know what we build from this</span></label>
+          <input type="email" id="email" name="email" class="field" placeholder="you@institution.edu">
+        </div>
+
+        <div class="survey-foot">
+          <p class="privacy">We send sparingly, write personally, and never share your address. You may opt out at any time with a single click.</p>
+          <button type="submit" class="btn">Send my response <span class="arrow">→</span></button>
+        </div>
+      </form>
+    </div>
+  </article>
+
+  <!-- ═══════════════════════ 05 · CORRESPONDENCE ═══════════════════════ -->
+  <article class="page inner" id="correspondence">
+    <header class="folio">
+      <span class="pg">Page <em>05</em></span>
+      <span class="section-title">Correspondence</span>
+      <span class="ed"><em>Spring 2026</em></span>
+    </header>
+
+    <span class="page-eyebrow">Chapter Four · The Conversation</span>
+    <h2 class="page-title">If the idea interests you, we would <em>like to hear</em> about your classroom.</h2>
+    <p class="standfirst">
+      We are not booking sales calls. We are having short, real conversations with educators as we shape this work — and your experience genuinely changes what we build next.
+    </p>
+
+    <div class="corr-grid">
+      <div class="corr-letter">
+        <span class="salutation">To the reader,</span>
+        <p>For eighteen years our work has lived in scoring halls. Putting it in the hands of students — and the teachers who shape them — is the most important thing we have ever attempted, and we would rather do it slowly and well than quickly and wrongly.</p>
+        <p>So we are writing to you, before we are selling to you. Tell us what your students struggle with. Tell us what your colleagues laughed off the last time you proposed a new tool. Tell us what would actually be useful — and what would be a nuisance.</p>
+        <p>We will reply personally, in your inbox, in plain prose, within one working day. A meeting, if you would like one, comes after that.</p>
+        <div class="signoff">
+          With sincere thanks,
+          <div class="signature">Sonokinetic Atelier<small>Hilversum · The Netherlands</small></div>
+        </div>
+      </div>
+
+      <div class="intake">
+        <h3>Start the <em>conversation</em>.</h3>
+        <div class="commit">We reply within one working day · personally</div>
+
+        <form id="intakeForm" class="intake-fields" novalidate>
+          <div class="row-2">
+            <div>
+              <label class="label" for="corr-name">Your name</label>
+              <input type="text" id="corr-name" name="name" class="field" required>
+            </div>
+            <div>
+              <label class="label" for="corr-email">Your email</label>
+              <input type="email" id="corr-email" name="email" class="field" required>
             </div>
           </div>
 
-          <div class="q">
-            <div class="num">Question 02</div>
-            <div class="prompt">What is the largest barrier your students face <em>when they begin to compose</em>?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q2" value="theory"><span class="marker"></span><span>Music theory</span></label>
-              <label class="opt"><input type="radio" name="q2" value="notation"><span class="marker"></span><span>Notation reading</span></label>
-              <label class="opt"><input type="radio" name="q2" value="keyboard"><span class="marker"></span><span>Keyboard or instrument skills</span></label>
-              <label class="opt"><input type="radio" name="q2" value="software"><span class="marker"></span><span>Software complexity</span></label>
-              <label class="opt"><input type="radio" name="q2" value="confidence"><span class="marker"></span><span>Confidence</span></label>
-              <label class="opt"><input type="radio" name="q2" value="time"><span class="marker"></span><span>Time</span></label>
-            </div>
+          <div>
+            <label class="label" for="corr-role">Role &amp; institution</label>
+            <input type="text" id="corr-role" name="role" class="field" placeholder="e.g. Professor of Composition, Royal College of Music" required>
           </div>
 
-          <div class="q">
-            <div class="num">Question 03</div>
-            <div class="prompt">How would you most want to use phrase-based tools with your students?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q3" value="demo"><span class="marker"></span><span>In-class demonstration</span></label>
-              <label class="opt"><input type="radio" name="q3" value="assign"><span class="marker"></span><span>Student assignments and projects</span></label>
-              <label class="opt"><input type="radio" name="q3" value="lab"><span class="marker"></span><span>Individual exploration or lab use</span></label>
-              <label class="opt"><input type="radio" name="q3" value="lecture"><span class="marker"></span><span>Lecture or curriculum content</span></label>
-            </div>
+          <div>
+            <label class="label" for="corr-msg">What would you like to talk about?</label>
+            <textarea id="corr-msg" name="message" class="field" placeholder="A sentence or two on your students, your course, or a question you would put to us." required></textarea>
           </div>
 
-          <div class="q">
-            <div class="num">Question 04 · select any that apply</div>
-            <div class="prompt">What would make a teaching toolkit <em>genuinely useful</em> to you?</div>
-            <div class="opts">
-              <label class="opt"><input type="checkbox" name="q4" value="lessons"><span class="marker"></span><span>Ready-made lesson plans</span></label>
-              <label class="opt"><input type="checkbox" name="q4" value="student"><span class="marker"></span><span>A simplified student version</span></label>
-              <label class="opt"><input type="checkbox" name="q4" value="video"><span class="marker"></span><span>Video tutorials</span></label>
-              <label class="opt"><input type="checkbox" name="q4" value="rubrics"><span class="marker"></span><span>Assessment rubrics</span></label>
-              <label class="opt"><input type="checkbox" name="q4" value="projects"><span class="marker"></span><span>Sample student projects</span></label>
-              <label class="opt"><input type="checkbox" name="q4" value="tool"><span class="marker"></span><span>Nothing extra — just the tool itself</span></label>
-            </div>
-          </div>
-
-          <div class="q">
-            <div class="num">Question 05 · optional</div>
-            <div class="prompt">Anything else you would want in a Sonokinetic classroom toolkit?</div>
-            <textarea name="q5" class="field" placeholder="A line, a paragraph, an aside — whichever feels right."></textarea>
-          </div>
-
-          <div class="q">
-            <label class="label" for="email">Your email <span class="req">— so we can send the Starter Kit, and keep you posted as we build</span></label>
-            <input type="email" id="email" name="email" class="field" placeholder="you@institution.edu" required>
-          </div>
-
-          <div class="survey-foot">
-            <p class="privacy">We send sparingly, write personally, and never share your address. You may opt out at any time with a single click.</p>
-            <button type="submit" class="btn">Send my response <span class="arrow">→</span></button>
+          <div class="submit-row">
+            <p class="response-note">A personal reply, in plain prose, within one working day — not a sales sequence.</p>
+            <button type="submit" class="btn">Send the letter <span class="arrow">→</span></button>
           </div>
         </form>
       </div>
     </div>
-  </section>
 
-  <!-- ───────────────────────── Lead magnet / the pamphlet ───────────────────────── -->
-  <section class="section pamphlet" id="pamphlet">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="marker">V — The pamphlet</div>
+    <!-- Colophon now lives INSIDE Correspondence as the page's bottom band -->
+    <div class="colophon-band">
+      <div class="colophon-grid">
         <div>
-          <h2>A four-lesson teaching unit you can <em>use in class this term</em>.</h2>
-          <p class="standfirst">A complimentary monograph from the atelier — not a sample pack, not a product trial. The pedagogy itself, in the form you can actually teach from.</p>
-        </div>
-      </div>
-
-      <div class="pamphlet-inner">
-        <div class="pamphlet-cover" aria-hidden="true">
-          <div class="top">Sonokinetic Atelier · Monograph Nº 01</div>
-          <div>
-            <div class="ornament">· · ·</div>
-            <h3 class="title">Composing <em>Without</em> Theory</h3>
-            <p class="sub">A Starter Unit for Educators</p>
+          <div class="colophon-logo">
+            <div class="tiles" aria-hidden="true">
+              <span class="tile ct1"></span>
+              <span class="tile ct2"></span>
+              <span class="tile ct3"></span>
+              <span class="tile ct4"></span>
+              <span class="tile ct5"></span>
+            </div>
+            <span class="wordmark">sonokinetic</span>
           </div>
-          <div class="imprint">
-            Four Lessons · Forty Pages
-            <em>For the first weeks of term</em>
-          </div>
+          <p class="blurb">An atelier of phrase-based instruments, recorded with real orchestras in real halls. Built quietly, in Hilversum, since 2008.</p>
         </div>
-
-        <div class="pamphlet-copy">
-          <h2><em>Composing</em> Without Theory</h2>
-          <p class="desc">
-            A polished, classroom-ready unit built around phrase-based composition: learning objectives, four lesson plans, in-class activities, assessment prompts, and a discussion guide. Designed to drop into the first month of an introductory course — or to stand alone for a single workshop session.
-          </p>
-
-          <ol class="contents">
-            <li><span class="n">I</span><span><span class="title">The First Chord</span></span><span class="pages">pp. 04 – 11</span></li>
-            <li><span class="n">II</span><span><span class="title">Phrases &amp; Phrase-Making</span></span><span class="pages">pp. 12 – 21</span></li>
-            <li><span class="n">III</span><span><span class="title">Voicing the Idea</span></span><span class="pages">pp. 22 – 31</span></li>
-            <li><span class="n">IV</span><span><span class="title">A Piece, Finished</span></span><span class="pages">pp. 32 – 40</span></li>
-          </ol>
-
-          <form class="pamphlet-form" id="pamphletForm" novalidate>
-            <input type="email" name="email" class="field" placeholder="Your institutional email" aria-label="email" required>
-            <button type="submit" class="btn">Send the pamphlet <span class="arrow">→</span></button>
-          </form>
-          <p style="font-family: var(--display); font-style: italic; font-size: 15px; color: var(--ink-mute); margin-top: 14px; max-width: 50ch;">
-            Delivered as a PDF directly to your inbox. One email. No commitments. Yours to use, adapt, and bring into your classroom.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── Correspondence ───────────────────────── -->
-  <section class="section correspondence" id="conversation">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="marker">VI — Correspondence</div>
         <div>
-          <h2>If the idea interests you, we would <em>like to hear</em> about your classroom.</h2>
-          <p class="standfirst">We are not booking sales calls. We are having short, real conversations with educators as we shape this work — and your experience genuinely changes what we build next.</p>
+          <h5>The Pilot</h5>
+          <ul>
+            <li><a href="#pedagogy">Pedagogy</a></li>
+            <li><a href="#offering">The Offering</a></li>
+            <li><a href="#survey">The Survey</a></li>
+            <li><a href="#correspondence">Correspondence</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>From the Atelier</h5>
+          <ul>
+            <li><a href="#">The Phrase — a journal</a></li>
+            <li><a href="#">In the Hall — sessions</a></li>
+            <li><a href="#">Walkthroughs</a></li>
+            <li><a href="#">The mailing list</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Imprint</h5>
+          <ul>
+            <li>Hilversum · NL</li>
+            <li><a href="mailto:education@sonokinetic.net">education@sonokinetic.net</a></li>
+            <li><a href="#">Privacy &amp; correspondence</a></li>
+          </ul>
         </div>
       </div>
+      <div class="colophon-bottom">
+        <span>© 2026 Sonokinetic B.V. · Edition for Educators</span>
+        <span>Set in Cormorant Garamond &amp; Source Serif</span>
+      </div>
+    </div>
+  </article>
 
-      <div class="corr-grid">
-        <div class="corr-letter">
-          <span class="salutation">To the reader,</span>
-          <p>For eighteen years our work has lived in scoring halls. Putting it in the hands of students — and the teachers who shape them — is the most important thing we have ever attempted, and we would rather do it slowly and well than quickly and wrongly.</p>
-          <p>So we are writing to you, before we are selling to you. Tell us what your students struggle with. Tell us what your colleagues laughed off the last time you proposed a new tool. Tell us what would actually be useful — and what would be a nuisance.</p>
-          <p>We will reply personally, in your inbox, in plain prose, within one working day. A meeting, if you would like one, comes after that.</p>
-          <div class="signoff">
-            With sincere thanks,
-            <div class="signature">Sonokinetic Atelier<small>Hilversum · The Netherlands</small></div>
+  <!-- ═══════════════════════ 06 · PHOTO COVER ═══════════════════════
+       Cover elements over a photo background. Blue/black design family
+       (vertical column, horizontal blue band with white notes, nested
+       black/blue focal squares) all intentionally omitted. -->
+  <article class="page cover" id="cover">
+    <div class="cover-body">
+
+      <!-- Page 06 stripped to just the Sonokinetic logo (tile-stack + wordmark).
+           All other cover elements — roman stat line, TOC, mast tagline, music-staff
+           art (column / band / focal / headline / sub / CTAs), and testimonials —
+           were removed at the user's request. The .vintage-mast remains as the
+           positioning container so the logo keeps its top-right placement. -->
+      <header class="vintage-mast">
+        <div class="vintage-tile-stack">
+          <div class="vintage-tiles" aria-hidden="true">
+            <span class="tile t1"></span>
+            <span class="tile t2"></span>
+            <span class="tile t3"></span>
+            <span class="tile t4"></span>
+            <span class="tile t5"></span>
           </div>
+          <h2 class="vintage-logo">sonokinetic</h2>
         </div>
+      </header>
 
-        <div class="intake">
-          <h3>Start the <em>conversation</em>.</h3>
-          <div class="commit">We reply within one working day · personally</div>
-
-          <form id="intakeForm" class="intake-fields" novalidate>
-            <div class="row-2">
-              <div>
-                <label class="label" for="corr-name">Your name</label>
-                <input type="text" id="corr-name" name="name" class="field" required>
-              </div>
-              <div>
-                <label class="label" for="corr-email">Your email</label>
-                <input type="email" id="corr-email" name="email" class="field" required>
-              </div>
-            </div>
-
-            <div>
-              <label class="label" for="corr-role">Role &amp; institution</label>
-              <input type="text" id="corr-role" name="role" class="field" placeholder="e.g. Professor of Composition, Royal College of Music" required>
-            </div>
-
-            <div>
-              <label class="label" for="corr-msg">What would you like to talk about?</label>
-              <textarea id="corr-msg" name="message" class="field" placeholder="A sentence or two on your students, your course, or a question you would put to us." required></textarea>
-            </div>
-
-            <div class="submit-row">
-              <p class="response-note">A personal reply, in plain prose, within one working day — not a sales sequence.</p>
-              <button type="submit" class="btn">Send the letter <span class="arrow">→</span></button>
-            </div>
-          </form>
-        </div>
-      </div>
     </div>
-  </section>
-
-  <!-- ───────────────────────── Footer / colophon ───────────────────────── -->
-  <footer>
-    <div class="colophon">
-      <div>
-        <div class="word">Sonokinetic Atelier</div>
-        <p class="blurb">An atelier of phrase-based instruments, recorded with real orchestras in real halls. Built quietly, in Hilversum, since 2008.</p>
-      </div>
-      <div>
-        <h5>The Pilot</h5>
-        <ul>
-          <li><a href="#approach">The Approach</a></li>
-          <li><a href="#survey">The Survey</a></li>
-          <li><a href="#pamphlet">The Pamphlet</a></li>
-          <li><a href="#conversation">Correspondence</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>From the Atelier</h5>
-        <ul>
-          <li><a href="#">The Phrase — a journal</a></li>
-          <li><a href="#">In the Hall — sessions</a></li>
-          <li><a href="#">Walkthroughs</a></li>
-          <li><a href="#">The mailing list</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Imprint</h5>
-        <ul>
-          <li>Hilversum · NL</li>
-          <li><a href="mailto:education@sonokinetic.net">education@sonokinetic.net</a></li>
-          <li><a href="#">Privacy &amp; correspondence</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <span>© 2026 Sonokinetic B.V. · Edition for Educators</span>
-      <span>Set in Cormorant Garamond &amp; Source Serif</span>
-    </div>
-  </footer>
+  </article>
 
   <script>
-    // tiny enhancement: friendly form acknowledgements; the build spec
-    // says Mickey owns the real submission/tagging logic.
+    // Friendly form acknowledgements
     function ackForm(form, msg) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1371,8 +2491,8 @@
         wrap.style.cssText = `
           margin-top: 24px;
           padding: 18px 22px;
-          border: 1px solid var(--accent);
-          background: var(--accent-tint);
+          border: 1px solid var(--orange);
+          background: var(--paper-deep);
           font-family: var(--display);
           font-style: italic;
           font-size: 18px;
@@ -1385,9 +2505,9 @@
       });
     }
     const survey = document.getElementById('surveyForm');
-    if (survey) ackForm(survey, 'Thank you — your response is on its way to the atelier. The Starter Kit will arrive in your inbox shortly.');
-    const pamphlet = document.getElementById('pamphletForm');
-    if (pamphlet) ackForm(pamphlet, 'On its way. Look for a single email from the atelier — the pamphlet is attached.');
+    if (survey) ackForm(survey, 'Thank you — your response is on its way to the atelier. What you said here directly shapes what we build for the classroom next.');
+    const instrument = document.getElementById('instrumentForm');
+    if (instrument) ackForm(instrument, 'On its way. Look for the email from the atelier — your download link, install guide, and the classroom companion PDF are inside.');
     const intake = document.getElementById('intakeForm');
     if (intake) ackForm(intake, 'Your letter has been received. You will hear from us — personally — within one working day.');
   </script>
